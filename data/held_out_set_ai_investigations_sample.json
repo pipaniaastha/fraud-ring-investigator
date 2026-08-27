@@ -1,0 +1,3324 @@
+{
+  "meta": {
+    "generated_at": "2026-08-27T11:45:24.573744+00:00",
+    "source_csv": "data/held_out_set.csv",
+    "used_mock": false,
+    "count": 90
+  },
+  "investigations": [
+    {
+      "txn_id": "50586896-4a09-4ea5-a81f-716425aaf64e",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "50586896-4a09-4ea5-a81f-716425aaf64e",
+          "signal": "isolated_anomaly",
+          "detail": "The only rule that fired flags this as a standalone oddity; no cluster or shared-network context was attached, so there is no corroborating pattern."
+        },
+        {
+          "txn_id": "50586896-4a09-4ea5-a81f-716425aaf64e",
+          "signal": "transaction_field",
+          "detail": "A high-value card payment of 11,291.72 at an education merchant (m_018) posted at 03:01 local time and completed with status 'success' \u2014 unusual in isolation but equally consistent with a legitimate large tuition-type payment."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only available signal is a single isolated anomaly on one successful transaction, with no cluster, device-sharing, or network evidence to corroborate it. The unusual attributes (large amount, overnight timestamp) are just as explainable by a legitimate one-off tuition or program payment as by fraud. An investigator should next check the cardholder's prior history with this merchant and whether the device and IP have been seen on this account before.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4bb37db4-c7c3-4ed9-be28-d6e9c544c609",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4bb37db4-c7c3-4ed9-be28-d6e9c544c609",
+          "signal": "isolated_anomaly",
+          "detail": "The only rule that fired flags this as a standalone anomaly, with no cluster or shared-network linkage attached to it."
+        },
+        {
+          "txn_id": "4bb37db4-c7c3-4ed9-be28-d6e9c544c609",
+          "signal": "transaction_field",
+          "detail": "A successful 7,377.53 UPI payment to an education merchant (m_018) at 03:15 local time from Chennai on device dev_88118182 \u2014 an off-hours, relatively high-value payment, but nothing here is inconsistent with a legitimate tuition or fee payment."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This is a single successful transaction with a low rules score, one weak 'isolated anomaly' flag, and no cluster, device, IP, or BIN linkage to any other activity. The off-hours timing and larger-than-typical amount for an education merchant are equally explainable as a routine fee payment, so the evidence does not support either a fraud or a clean determination. An investigator could next check the account's own history with this merchant and prior activity on device dev_88118182 and IP 125.224.218.215 for a baseline.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "6b0a2321-9b32-459b-927f-b3c305749ab4",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "6b0a2321-9b32-459b-927f-b3c305749ab4",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, contributing a low overall rule engine score of 15, with no corroborating rules."
+        },
+        {
+          "txn_id": "6b0a2321-9b32-459b-927f-b3c305749ab4",
+          "signal": "transaction_field",
+          "detail": "A single successful wallet purchase of 2831.74 at home_goods merchant m_002 in Pune from dev_75751207 / IP 159.104.26.16; no linked cluster or shared-network group was provided for comparison."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal on this transaction is a single spike_window hit with a low rule score, and the evidence bundle contains no cluster or shared-device/IP network context to corroborate it. A high-value wallet purchase at a home goods merchant during a busier-than-usual window is just as consistent with normal customer behavior as with fraud, so the evidence cannot resolve the case either way. An investigator should next pull the cardholder's and device's prior transaction history to see whether this amount and merchant category are typical for them.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "b24ed339-3c14-424d-aa9a-0a0600f876f3",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "b24ed339-3c14-424d-aa9a-0a0600f876f3",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction; it places the payment inside an elevated-volume window but is not corroborated by any other rule, and the overall rule engine score is low (15)."
+        },
+        {
+          "txn_id": "b24ed339-3c14-424d-aa9a-0a0600f876f3",
+          "signal": "transaction_field",
+          "detail": "A single successful card payment of 1044.24 at electronics merchant m_022 in Lucknow at ~06:49 local; a high-value electronics purchase is consistent with either a risky or an ordinary customer purchase on its own."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only one weak rule (spike_window) fired on this transaction, with a low engine score and no cluster or shared-network context linking the device, IP, or card BIN to any other activity. A high-value electronics purchase inside a busy time window is just as explainable by normal customer behavior as by fraud, so the evidence does not support a conclusion either way. An investigator could next check whether this device, IP, or card BIN has any prior history with this merchant and whether the cardholder's purchase pattern supports a purchase of this size.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "7edaf0c1-9ee1-460e-b68e-c62d2c242165",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "7edaf0c1-9ee1-460e-b68e-c62d2c242165",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is spike_window, yielding a low engine score of 15."
+        },
+        {
+          "txn_id": "7edaf0c1-9ee1-460e-b68e-c62d2c242165",
+          "signal": "transaction_field",
+          "detail": "Subject is a 3344.86 wallet payment at a food_delivery merchant (m_013) in Delhi, an elevated amount for the category but not otherwise anomalous on its own."
+        },
+        {
+          "txn_id": "953ba45c-c8b4-44a4-85f6-5e255f16671a",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 206.57.138.197 about 2.5 hours earlier, also wallet/food_delivery at a similar amount (3251.49), but on a different device and card BIN; the shared-IP group was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "f0409f4e-2f62-4bd2-94c7-9e617964dba2",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Same IP, different merchant category (electronics), different device, different card BIN, and a much smaller amount (749.39)."
+        },
+        {
+          "txn_id": "343f66d2-a10b-4a7d-8a71-9fdf75a65d29",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Same IP but a different payment method (upi), different merchant and device, amount 1104.89 \u2014 the group shows 4 distinct customers and 4 distinct devices with no other shared identifier."
+        },
+        {
+          "txn_id": "7edaf0c1-9ee1-460e-b68e-c62d2c242165",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "The subject's only linkage to the other records is the shared IP; no device, card BIN, or customer overlap is present in the bundle."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only linkage between the subject transaction and the other records is a shared IP address, and that shared-IP group was already reviewed and explicitly not treated as a ring \u2014 the members differ in device, card BIN, merchant, category, and payment method, which is consistent with a shared/NAT egress point. The single spike_window hit and a somewhat high food-delivery amount are suggestive but equally explainable as coincidence. An investigator could next check whether the subject's device or wallet account appears on other IPs, and whether the two large food-delivery amounts later resulted in chargebacks.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "a8402519-a953-4522-9e2c-07595cb6503b",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "a8402519-a953-4522-9e2c-07595cb6503b",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike-window timing flag, with a low overall rule engine score of 15 and no supporting corroboration."
+        },
+        {
+          "txn_id": "a8402519-a953-4522-9e2c-07595cb6503b",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are unremarkable on their own: a 232.02 UPI payment to a travel merchant (m_007) from a Pune IP and a single device, ending in success, with no linked cluster or shared-network group provided."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only indicator here is a single spike-window timing flag on a low-scoring transaction, and the bundle contains no cluster matches, no shared-device or shared-IP network, and no other transactions to compare against. A moderate travel purchase over UPI is just as easily explained by ordinary bursty booking behavior as by fraud. An investigator would need the surrounding transaction history for this device, IP, and card BIN, plus the account's normal travel-spend pattern, before this could be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e45a0292-fe33-425f-ae8b-9e6bdd737711",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e45a0292-fe33-425f-ae8b-9e6bdd737711",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a velocity/spike window match, producing a low rules-engine score of 15 with no corroborating rule."
+        },
+        {
+          "txn_id": "e45a0292-fe33-425f-ae8b-9e6bdd737711",
+          "signal": "transaction_field",
+          "detail": "A 4,346.67 card purchase in the travel category at m_007 from Pune; the card_bin field is null, so no BIN-level check was possible, and no cluster or shared-device/IP network context was returned."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight spike-window signal fired on this transaction, and there is no cluster, device, or IP network context linking it to any other activity. A large travel purchase is a plausible legitimate use of the card, and the missing card BIN leaves an ordinary verification gap rather than an indicator of fraud. An investigator should next pull the cardholder's prior travel/high-ticket history and any BIN or issuer authorization detail before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "fb753235-baae-4f1e-9989-9694593826fe",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "fb753235-baae-4f1e-9989-9694593826fe",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a velocity/spike window match, and it produced a low rule-engine score (15) with no supporting corroboration."
+        },
+        {
+          "txn_id": "fb753235-baae-4f1e-9989-9694593826fe",
+          "signal": "transaction_field",
+          "detail": "A single card-based travel purchase of 3892.93 at m_007 from device dev_27235234 / IP 139.144.158.208 in Shimla; a high ticket size is normal for travel and nothing in the fields is inherently anomalous."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This is an isolated transaction with only a single low-weight spike-window hit and no cluster or shared-network context linking it to any known ring. The large amount is consistent with ordinary travel spend, so the evidence is equally explainable as legitimate activity. An investigator would need the cardholder's prior history on this device, BIN, and merchant, plus any chargeback or authentication outcome, before this can be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4fb1be4a-1f0d-4499-80c0-aa9ef17f2325",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4fb1be4a-1f0d-4499-80c0-aa9ef17f2325",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a volume/timing spike window indicator, with a low overall engine score of 15 and no corroborating signal."
+        },
+        {
+          "txn_id": "4fb1be4a-1f0d-4499-80c0-aa9ef17f2325",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show an ordinary-looking UPI travel purchase of 619.03 at m_007 from Chandigarh on dev_39379401/199.168.36.188, with no linked cluster or shared-network group in the bundle."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only thing flagged here is a single spike-window hit at a low score, with no cluster, device, IP, or merchant-network corroboration in the bundle. A moderate travel purchase over UPI is equally consistent with normal customer behavior during a busy period, so the evidence cannot separate fraud from coincidence. An investigator could next look at this device's and account's longer transaction history and whether other transactions share the same IP or merchant during that window.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "9f060c37-e568-407f-b383-26bf5659e579",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "9f060c37-e568-407f-b383-26bf5659e579",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a velocity/spike window match, which produced a low rule-engine score of 15 and no corroborating signal."
+        },
+        {
+          "txn_id": "9f060c37-e568-407f-b383-26bf5659e579",
+          "signal": "transaction_field",
+          "detail": "A single successful card payment of 4742.20 in the travel category at m_009 from Chandigarh; a high ticket is normal for travel and there is no cluster, device, IP, or BIN linkage supplied to contextualize it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only affirmative signal is a single spike-window hit with a low engine score, and no cluster or shared-network context was provided to corroborate it. A large travel purchase is equally consistent with an ordinary booking, so the evidence does not distinguish fraud from legitimate activity. An investigator should next look at this device, IP, and card BIN's prior history with this merchant and whether any chargeback or customer dispute follows.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e4701d7a-3cea-4657-b7b4-804c6a277930",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e4701d7a-3cea-4657-b7b4-804c6a277930",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction is a 6,300.25 wallet payment at an electronics merchant (m_021) in Mumbai on device dev_19934998; it is the only rule that fired, at a low engine score of 20."
+        },
+        {
+          "txn_id": "00e43510-83df-45e1-8b26-2e7297a4f47c",
+          "signal": "geo_anomaly",
+          "detail": "Same device dev_19934998 transacted in Kochi 126.2 minutes later, 1,083.7 km away, giving an implied speed of 515.1 km/h \u2014 fast for ground travel but within the range of a commercial flight."
+        },
+        {
+          "txn_id": "00e43510-83df-45e1-8b26-2e7297a4f47c",
+          "signal": "transaction_field",
+          "detail": "The paired transaction differs in payment method (card, BIN 556234 vs wallet), IP (96.122.238.38 vs 189.205.178.51), and category (food_delivery vs electronics), which is consistent either with a traveling legitimate user or with device reuse."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal is a two-transaction same-device geography anomaly for customer c_0203, and the implied 515 km/h over 126 minutes across 1,084 km is equally explainable by a domestic flight between Mumbai and Kochi as by account misuse. There is no cluster of additional suspicious activity, no shared-network ring, and no failed-attempt or velocity evidence to tip the balance, so the case cannot be resolved on this bundle. An investigator should next check the customer's historical travel and city footprint, prior use of both the wallet and card 556234, and whether the two IP addresses match expected connectivity for the stated cities.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "00e43510-83df-45e1-8b26-2e7297a4f47c",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "00e43510-83df-45e1-8b26-2e7297a4f47c",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction in Kochi at 15:57 on device dev_19934998, the only rule that fired, with a low overall engine score of 20."
+        },
+        {
+          "txn_id": "e4701d7a-3cea-4657-b7b4-804c6a277930",
+          "signal": "geo_anomaly",
+          "detail": "Same device dev_19934998 transacted in Mumbai 126 minutes earlier (1083.7 km apart, implied speed 515.1 km/h) \u2014 fast, but within the range of ordinary commercial air travel, so not conclusive."
+        },
+        {
+          "txn_id": "730cb939-e8c5-4c41-b3fc-7f87689d9178",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 96.122.238.38 and Kochi geography with the subject, but a different device, card BIN and customer; this group was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "12e31894-5b2b-42ca-9639-719e37933cd4",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Fourth-party transaction on the same IP hours later, low value and different payment rail \u2014 consistent with a shared/NAT address rather than coordinated activity."
+        },
+        {
+          "txn_id": "eac9fae6-51e6-444b-a6dd-0108af7e4a77",
+          "signal": "transaction_field",
+          "detail": "Same-IP transaction with a distinct device, customer and payment method (UPI, 151.73), showing no card, device or amount pattern linking it to the subject."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only firing rule is a same-device Mumbai-to-Kochi jump whose implied 515 km/h speed is equally explainable by a domestic flight as by account takeover. The shared IP touches four distinct customers and devices but was already reviewed and not treated as a ring, and none of those transactions share a device, card BIN or amount pattern with the subject. An investigator could next check whether the customer has prior travel between these cities and whether the IP belongs to a carrier-grade NAT or public network range.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e5dae12b-3561-4a63-ac2a-af93a7ab9563",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e5dae12b-3561-4a63-ac2a-af93a7ab9563",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was a spike-window timing signal, contributing a low overall rule engine score of 15."
+        },
+        {
+          "txn_id": "e5dae12b-3561-4a63-ac2a-af93a7ab9563",
+          "signal": "transaction_field",
+          "detail": "A single successful card purchase of 1570.41 at a fashion merchant (m_005) in Chennai; elevated but not inherently anomalous for the category, with no linked cluster or shared-network context provided."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal available is a single spike-window hit on an isolated transaction, with no cluster matches, no shared device/IP/BIN network, and no history to compare against. A moderately large fashion purchase during a busy window is just as consistent with normal customer behavior as with fraud. An investigator should next pull the cardholder's and device's prior transaction history and check whether the spike window reflects genuine merchant-wide volume or activity concentrated on this account.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "8f42ba11-cfda-4ed9-a6a0-c289f0d5d61f",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "8f42ba11-cfda-4ed9-a6a0-c289f0d5d61f",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a spike-window timing signal, contributing a low rule-engine score of 15 with no corroborating rule."
+        },
+        {
+          "txn_id": "8f42ba11-cfda-4ed9-a6a0-c289f0d5d61f",
+          "signal": "transaction_field",
+          "detail": "A 2,095.00 wallet-funded travel purchase in Kochi on device dev_89116453 that completed successfully; a high-value travel booking is a plausible legitimate reason for a single burst of activity, and no cluster or shared-network group was attached."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only thing distinguishing this transaction is a single low-weight spike-window hit, with no cluster matches, no shared-device or shared-IP ring, and no other rules firing. A high-value travel booking made from a wallet can easily produce a short burst of activity, so the timing signal alone is just as consistent with normal behavior as with fraud. An investigator should next check this device and wallet's longer-term history at merchant m_009 and whether the spike window contained other related attempts before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "eb1498f2-9af4-4129-a4d2-57c3061b10e6",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "eb1498f2-9af4-4129-a4d2-57c3061b10e6",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, contributing a low overall rule engine score of 15, with no corroborating rules."
+        },
+        {
+          "txn_id": "eb1498f2-9af4-4129-a4d2-57c3061b10e6",
+          "signal": "transaction_field",
+          "detail": "The transaction is a successful UPI payment of 3893.05 at food_delivery merchant m_006 in Hyderabad; the amount is high for this category, but no device, IP, or BIN reuse evidence was provided to corroborate it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal on this transaction is a single spike_window hit with a low rule score, and there is no cluster or shared-network context linking it to any other activity. The unusually high ticket size for a food-delivery purchase is notable but, on its own, is just as consistent with a legitimate large or group order as with fraud. An investigator should next check the account's own history at this merchant and prior activity on device dev_28504272 and IP 166.130.112.56 to see whether the spike is out of pattern for this customer.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "12412e57-61cf-440c-95ca-d966f054e4c3",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "12412e57-61cf-440c-95ca-d966f054e4c3",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a velocity/spike window match, which on its own is a low-specificity signal and is consistent with the low rule engine score of 15."
+        },
+        {
+          "txn_id": "12412e57-61cf-440c-95ca-d966f054e4c3",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes show a 1680.37 wallet payment at electronics merchant m_008 from device dev_42478579 / IP 3.183.252.11 in Kolkata; a high-value electronics purchase is elevated-risk in aggregate but nothing here conflicts or repeats across records."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only supporting signal is a single spike-window hit on a high-value electronics wallet purchase, with no cluster matches, no shared-device or shared-IP network, and a low engine score. A large electronics purchase falling inside a busy time window is just as easily normal customer behavior as it is fraud, so the evidence does not resolve either way. An investigator should next check this device, wallet, and card BIN for prior history and for any repeat activity at merchant m_008 before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "30ac0ec2-d40d-4700-8124-748c597c61e1",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "30ac0ec2-d40d-4700-8124-748c597c61e1",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a spike-window timing signal, contributing a low overall rule engine score of 15 with no corroborating rules."
+        },
+        {
+          "txn_id": "30ac0ec2-d40d-4700-8124-748c597c61e1",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a relatively large 2623.57 wallet payment in the travel category from device dev_71061139 / IP 58.72.138.234 in Shimla, which completed successfully; a high-value travel purchase is common and not by itself anomalous."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only trigger is a single spike-window timing rule with a low score, and the rules engine found no cluster or shared-network associations for this transaction. A large travel purchase made by wallet is just as easily explained by ordinary booking behavior as by fraud, so the evidence cannot resolve the case either way. An investigator should next look for prior history on this device, IP, and card BIN, and check whether the spike window reflects repeated activity by the same account or unrelated traffic on the merchant.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "b93cd183-caed-466b-99e4-26eb920f8130",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "b93cd183-caed-466b-99e4-26eb920f8130",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was a spike-window flag (rule engine score 15), indicating the transaction fell inside a period of elevated activity, with no corroborating rule."
+        },
+        {
+          "txn_id": "b93cd183-caed-466b-99e4-26eb920f8130",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a 1450.61 netbanking fashion purchase at m_005 from Shimla on device dev_35206101 / IP 129.83.178.123, status success \u2014 nothing in these fields is inherently anomalous on its own."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal against this transaction is a single spike-window hit with a low rule-engine score, and no cluster or shared-network context was provided to corroborate it. A moderately sized fashion purchase via netbanking is equally consistent with ordinary customer behavior during a busy period, so the evidence cannot distinguish fraud from coincidence. An investigator should next check whether this device, IP, or card BIN has prior history with this merchant and whether the spike window contains other related activity.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "24238942-65f4-47b1-8857-5e52d7d67b26",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "24238942-65f4-47b1-8857-5e52d7d67b26",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a spike-window timing signal, contributing a low overall rule engine score of 15 with no corroborating rules."
+        },
+        {
+          "txn_id": "24238942-65f4-47b1-8857-5e52d7d67b26",
+          "signal": "transaction_field",
+          "detail": "A single high-value electronics purchase (2596.69) via UPI in Ahmedabad, with no cluster context, no linked device/IP network, and a successful status - nothing here distinguishes it from ordinary high-ticket retail activity."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse indicator is a single spike-window timing hit with a low aggregate score, and the bundle contains no cluster matches or shared device/IP/card network to corroborate it. A one-off high-value electronics purchase is equally consistent with legitimate spending, so the evidence does not support either a fraud or a clean determination. An investigator should next look for prior history on this device, IP, and card BIN, and check whether the spike window reflects genuine burst activity from the same account or unrelated merchant-level volume.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "56852f70-5b9e-48c9-aefc-a953e48467e3",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "56852f70-5b9e-48c9-aefc-a953e48467e3",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a velocity/spike window match, producing a low overall rule engine score of 15 with no corroborating signals."
+        },
+        {
+          "txn_id": "56852f70-5b9e-48c9-aefc-a953e48467e3",
+          "signal": "transaction_field",
+          "detail": "Transaction is a 1494.92 netbanking payment to a pharmacy merchant (m_020) in Lucknow that completed successfully; no cluster, shared-device, shared-IP, or shared-BIN grouping was attached to it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction is supported by a single low-weight spike-window hit and no cluster or shared-network context, so there is nothing to distinguish it from ordinary bursty activity. The amount is elevated for a pharmacy purchase but that alone is equally consistent with a legitimate large order. An investigator would need the account's prior transaction history and any reuse of the device or IP across other accounts before this can be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "45925717-8a9f-4856-ba9c-7c2532a7a393",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "45925717-8a9f-4856-ba9c-7c2532a7a393",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike-window timing flag, with a low overall rule engine score of 15 and no corroborating rules."
+        },
+        {
+          "txn_id": "45925717-8a9f-4856-ba9c-7c2532a7a393",
+          "signal": "transaction_field",
+          "detail": "A single successful UPI payment of 3591.54 to a subscription_saas merchant (m_016) from device dev_98396128 / IP 49.33.42.178 in Chandigarh; no cluster or shared-network context was attached to link it to any other activity."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse indicator is a lone spike-window timing flag on a single successful UPI subscription payment, with a low rule score and no cluster, device-sharing, or network evidence tying it to other suspicious activity. A brief elevation in transaction rate is just as consistent with normal billing or user behavior as with fraud, so the evidence cannot resolve this either way. An investigator could next look at this device and payer's longer-term history with merchant m_016 to see whether the amount and cadence match an established pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4175e597-00db-4bef-a890-d757db4dce37",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4175e597-00db-4bef-a890-d757db4dce37",
+          "signal": "spike_window",
+          "detail": "The only rule that fired: the transaction fell inside an elevated-volume time window, which on its own does not distinguish this payment from normal traffic bursts."
+        },
+        {
+          "txn_id": "4175e597-00db-4bef-a890-d757db4dce37",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a 5609.53 netbanking payment at fashion merchant m_005 in Mumbai (device dev_13621602, IP 65.50.224.108, BIN 521678), with no linked cluster or shared-network group provided for comparison."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight timing rule fired (rule engine score 15), and the bundle contains no cluster matches, shared-device/IP groupings, or historical context to corroborate it. A high-value fashion purchase during a busy window is equally consistent with ordinary customer behavior, so the evidence cannot support either a fraud or a clean determination. An investigator should next pull the account's prior transaction history and any other activity tied to this device, IP, or BIN to see whether the amount and timing are anomalous for this customer.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "f1ee4d16-7b33-460e-bc6b-edba7878aa40",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "f1ee4d16-7b33-460e-bc6b-edba7878aa40",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was spike_window, indicating the transaction fell inside an elevated-volume time window; on its own it does not distinguish this payment from normal burst activity."
+        },
+        {
+          "txn_id": "f1ee4d16-7b33-460e-bc6b-edba7878aa40",
+          "signal": "transaction_field",
+          "detail": "Amount of 7040.28 on a food_delivery merchant (m_006) via netbanking is high for the category, but no comparison history, device reuse, or geo conflict was supplied to corroborate it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction fired only a single low-weight timing rule (spike_window) and carried a rule-engine score of 15, with no cluster or shared-network associations attached. The one atypical attribute is a relatively large amount for a food-delivery merchant, which is equally explainable as a legitimate bulk or catering-style order absent any corroborating signal. An investigator should next pull the account's prior amount distribution at this merchant and check whether the device and IP have any other recent activity before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "03b87a2a-6b7c-44a4-be5e-d243a1c107bc",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "03b87a2a-6b7c-44a4-be5e-d243a1c107bc",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is spike_window, indicating it fell inside a burst of activity; on its own it carries a low rule engine score (15) and no corroborating rule."
+        },
+        {
+          "txn_id": "03b87a2a-6b7c-44a4-be5e-d243a1c107bc",
+          "signal": "transaction_field",
+          "detail": "A high-value travel purchase (3,068.99) via netbanking from device dev_88099459 in Ahmedabad, completed with status success; large travel tickets are a common legitimate pattern and nothing in the fields is internally inconsistent."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse signal is a single spike_window hit with a low rule score, and there is no cluster or shared-network context linking this payment to any other activity. A large travel booking made by netbanking is equally consistent with normal customer behavior, so the evidence cannot distinguish fraud from coincidence. An investigator should next check this device, IP, and account's own history for repeat high-value travel attempts or chargebacks around the same window.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "0c0ab46d-b47e-4e01-b982-a9b4c76f1cdc",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "0c0ab46d-b47e-4e01-b982-a9b4c76f1cdc",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a volume/timing spike window, with a low overall rule engine score of 15 and no supporting corroboration."
+        },
+        {
+          "txn_id": "0c0ab46d-b47e-4e01-b982-a9b4c76f1cdc",
+          "signal": "transaction_field",
+          "detail": "A successful 4941.84 UPI payment to subscription_saas merchant m_019 from device dev_55970551 / IP 169.209.34.207 in Bengaluru; no cluster or shared-network group was attached to these fields."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse indicator is a single spike-window hit with a low score, and no cluster, device, IP, or merchant-network corroboration was supplied. A high-value SaaS subscription charge on UPI is equally consistent with normal billing, so the evidence cannot separate fraud from coincidence. An investigator should next check this device and IP's history with merchant m_019 and whether the spike window reflects genuine repeat activity or a one-off renewal.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "dfbba4a8-edf3-4db9-ae66-9c0eaf67376b",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "dfbba4a8-edf3-4db9-ae66-9c0eaf67376b",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a spike-window match, with a low overall rule engine score of 15 and no cluster or shared-network context to corroborate it."
+        },
+        {
+          "txn_id": "dfbba4a8-edf3-4db9-ae66-9c0eaf67376b",
+          "signal": "transaction_field",
+          "detail": "A single successful UPI travel purchase of 1569.22 at merchant m_012 from Kochi; no prior-history, device-reuse, or linked-account evidence is included to distinguish it from ordinary travel spend."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal available is a single spike-window hit on an otherwise unremarkable successful UPI travel payment, with no cluster membership or shared-device/IP network to support an inference of fraud. A high-value travel booking is just as easily explained by normal customer behavior as by abuse, so the evidence cannot resolve either way. An investigator should next pull the account's transaction history, prior use of device dev_69620282 and IP 114.194.194.189, and any chargeback or dispute record for merchant m_012.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "3d3a07fc-6918-4da8-a626-c2f7c6d40d1e",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "3d3a07fc-6918-4da8-a626-c2f7c6d40d1e",
+          "signal": "spike_window",
+          "detail": "The only rule that fired: the transaction fell inside an elevated-volume window, which on its own is a weak, low-score indicator (rule engine score 15) and is commonly produced by ordinary busy periods."
+        },
+        {
+          "txn_id": "3d3a07fc-6918-4da8-a626-c2f7c6d40d1e",
+          "signal": "transaction_field",
+          "detail": "A successful 6,471.38 wallet payment at electronics merchant m_008 from device dev_17931851 in Mumbai; the high ticket in a high-risk category is notable, but no card BIN, device, or IP linkage evidence was supplied to corroborate it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal against this transaction is a single low-weight spike_window hit, and the bundle contains no cluster matches, no shared-device/IP network, and no history for this device or wallet to compare against. A large electronics purchase during a busy window is just as consistent with a legitimate high-ticket sale as with fraud, so the evidence cannot resolve either way. An investigator should next pull prior activity for device dev_17931851 and the wallet account, plus this merchant's normal ticket-size distribution and any chargeback/refund outcome on this order.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "299c3a77-e5c9-4af1-acbe-9a7341c4ebb1",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "299c3a77-e5c9-4af1-acbe-9a7341c4ebb1",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a volume/velocity spike window flag, with a low overall rule engine score of 15 and no corroborating rules."
+        },
+        {
+          "txn_id": "299c3a77-e5c9-4af1-acbe-9a7341c4ebb1",
+          "signal": "transaction_field",
+          "detail": "A single successful UPI purchase of 1327.36 at an electronics merchant (m_022) in Bengaluru; the amount and category are unremarkable on their own and no device, IP, or BIN reuse was surfaced."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction fired only a single low-weight spike-window rule and carries no cluster or shared-network context, so there is nothing linking it to known fraudulent activity. A lone mid-value electronics purchase over UPI during a busy window is equally consistent with normal customer behavior. An investigator would need the account's own history, plus any device or IP reuse across other accounts, before this could be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "5573d177-5198-4b7a-a936-5c77f46f8ad6",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "5573d177-5198-4b7a-a936-5c77f46f8ad6",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, contributing a low overall rule-engine score of 15; a velocity/spike hit on its own is routinely produced by legitimate bursts of activity."
+        },
+        {
+          "txn_id": "5573d177-5198-4b7a-a936-5c77f46f8ad6",
+          "signal": "transaction_field",
+          "detail": "A 1,631.52 card purchase in the travel category is a high-but-unremarkable ticket for that vertical, and the record shows a successful authorization with no contradicting field-level anomaly in the bundle."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only corroboration available is a single spike_window hit with a low rule-engine score, and the bundle contains no cluster matches or shared-network groups to support it. A large travel purchase is equally consistent with normal customer behavior, so the evidence cannot distinguish fraud from legitimate activity. An investigator should next look at the account's own history on this device, card BIN, and IP to see whether the spike is out of pattern for this customer.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "f2d00ccc-6f22-42a6-8c22-bd9f6fa3e07f",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "f2d00ccc-6f22-42a6-8c22-bd9f6fa3e07f",
+          "signal": "spike_window",
+          "detail": "The only rule that fired: the transaction falls inside an elevated-volume window, which on its own does not distinguish this payment from other traffic in that window."
+        },
+        {
+          "txn_id": "f2d00ccc-6f22-42a6-8c22-bd9f6fa3e07f",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are a 4,591.70 wallet payment at fashion merchant m_000 from device dev_33493660 / IP 81.6.81.124 in Kochi; no corroborating cluster, shared-device, or shared-network match was supplied."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight timing rule fired (score 15) and the bundle contains no cluster or shared-network context linking this payment to any other activity. A relatively large wallet purchase inside a busy window is just as consistent with normal customer behavior as with fraud, so the evidence cannot resolve the case either way. An investigator should next pull the account's and device's own transaction history and prior behavior at this merchant to see whether the amount and payment method are out of pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "f28ed5df-5c94-4900-95f4-1f638e7f48a0",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "f28ed5df-5c94-4900-95f4-1f638e7f48a0",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was spike_window, contributing a low overall rule engine score of 15, which on its own does not distinguish fraud from normal bursty purchasing activity."
+        },
+        {
+          "txn_id": "f28ed5df-5c94-4900-95f4-1f638e7f48a0",
+          "signal": "transaction_field",
+          "detail": "A high-value card purchase (5084.10) in the electronics category at m_021 from device dev_76191419 in Chandigarh; the amount and category are risk-relevant but there is no linked cluster, shared-device, shared-IP, or shared-BIN evidence in the bundle to corroborate them."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction shows only a single low-weight timing signal (spike_window) alongside an elevated but not inherently suspicious electronics purchase amount, and the bundle contains no cluster or shared-network context to corroborate it. A large one-off electronics purchase during a busy window is just as consistent with legitimate behavior as with fraud. An investigator would need the cardholder's prior history on this BIN and device, and any other activity from device dev_76191419 or IP 14.239.23.14, before this can be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "aed7f0e7-1923-4269-8ec7-cf4b9f635538",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "aed7f0e7-1923-4269-8ec7-cf4b9f635538",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike-window timing signal, which on its own indicates elevated activity volume in a short period but does not distinguish fraud from normal bursty legitimate purchasing."
+        },
+        {
+          "txn_id": "aed7f0e7-1923-4269-8ec7-cf4b9f635538",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are unremarkable: a 230.86 netbanking purchase at an electronics merchant (m_008) from Chandigarh, with a single device and IP and a successful status; no amount, method, or geography anomaly is indicated."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal present is a spike-window timing hit with a low rules score, and the transaction's own fields (moderate amount, electronics merchant, netbanking, single device/IP) show nothing anomalous. There is no cluster or shared-network context linking this transaction to any other activity, so the burst timing is just as explainable by ordinary coincidence as by fraud. An investigator should next check the account's own history at this merchant and whether the device or IP appears in any other recent activity before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "3a951bf6-e973-4e14-b99f-bdd4eb95cfd0",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "3a951bf6-e973-4e14-b99f-bdd4eb95cfd0",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was a spike-window match, contributing a low overall rule-engine score of 15."
+        },
+        {
+          "txn_id": "3a951bf6-e973-4e14-b99f-bdd4eb95cfd0",
+          "signal": "transaction_field",
+          "detail": "A successful card payment of 2282.36 to a subscription_saas merchant (m_004) from device dev_77692320 / IP 212.229.54.14 in Jaipur; no linked cluster or shared-network group was provided for comparison."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse signal is a single spike-window hit with a low rule score, and there is no cluster or shared-device/IP/BIN network context tying this payment to any other activity. A one-off higher-value SaaS subscription charge falling inside a burst window is just as consistent with normal billing timing as with fraud, so the evidence cannot resolve the case either way. An investigator should next pull the account's prior history with this merchant and check whether the device, IP, and card BIN appear on other recent transactions.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "603c2a51-3855-4b93-b9b6-cc8a8a815bda",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "603c2a51-3855-4b93-b9b6-cc8a8a815bda",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction was a spike-window timing rule, producing a low engine score of 15 with no corroborating rule."
+        },
+        {
+          "txn_id": "603c2a51-3855-4b93-b9b6-cc8a8a815bda",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Subject shares IP 84.185.225.82 with cluster ipinfo_cfdd1ce9, which spans 4 transactions across 4 distinct customers and 4 distinct devices and was explicitly reviewed and not treated as a ring."
+        },
+        {
+          "txn_id": "63a1bcea-eb08-4424-9b93-2c92aa16130c",
+          "signal": "transaction_field",
+          "detail": "Same-IP transaction earlier the same day for a small travel amount (51.35) on a different merchant, card BIN and device \u2014 no shared card or device linkage with the subject."
+        },
+        {
+          "txn_id": "782f82d4-833b-4582-96ad-1f5f363472f1",
+          "signal": "transaction_field",
+          "detail": "Same-IP education purchase of 3733.53 about an hour after the subject, but on a distinct BIN (556012) and device, with a successful outcome."
+        },
+        {
+          "txn_id": "79362552-7c2b-497c-a85b-c1699bcf7765",
+          "signal": "transaction_field",
+          "detail": "Same-IP electronics purchase of 3087.51 via UPI on yet another BIN and device; the cluster shows heterogeneous merchants, categories and payment methods rather than a repeated pattern."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only link is a shared IP address that the rules engine already reviewed and declined to treat as a ring, and the four transactions on it use different devices, card BINs, merchants, categories and payment methods \u2014 a pattern equally consistent with a shared/NAT'd network in Lucknow. The single spike_window hit and a low score of 15 are not enough on their own to call this fraudulent or clean. An investigator should next check whether the IP is a known carrier/proxy range and whether the subject's device or account has any independent history before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "2730c71c-fdd4-42dd-8cd1-dd86166dbdc4",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "2730c71c-fdd4-42dd-8cd1-dd86166dbdc4",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is spike_window, indicating it fell inside a period of elevated transaction volume; on its own this is a timing/volume observation rather than evidence of compromise."
+        },
+        {
+          "txn_id": "2730c71c-fdd4-42dd-8cd1-dd86166dbdc4",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a single netbanking payment of 1153.12 at fashion merchant m_017 from device dev_38799263 / IP 37.170.202.72 in Jaipur, with a success status and no linked cluster or shared-network group provided."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only one low-weight rule (spike_window) fired and the rules engine score is low, with no cluster or shared-network associations supplied to corroborate a ring or takeover pattern. A single mid-value fashion purchase occurring during a busy window is just as consistent with normal customer behavior as with fraud. An investigator would need the account's prior history on this device/IP and the surrounding transactions in that spike window before this can be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "5b82c239-01f9-41aa-aec7-e39fbdac6df1",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "5b82c239-01f9-41aa-aec7-e39fbdac6df1",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a velocity/spike window match, contributing a low overall rule engine score of 15, with no supporting cluster or shared-network context."
+        },
+        {
+          "txn_id": "5b82c239-01f9-41aa-aec7-e39fbdac6df1",
+          "signal": "transaction_field",
+          "detail": "A 2,244.28 UPI payment at a food_delivery merchant (m_006) from device dev_52163195 in Ahmedabad; the amount is high for the category but is a single observation with no comparison history in the bundle."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only one weak rule (spike_window) fired and the overall rule score is low, with no cluster matches or shared-device/IP network context provided to corroborate it. The elevated amount for a food-delivery purchase is notable but, on its own, is equally consistent with a legitimate large or group order. An investigator would need this account's prior spend history, the device and IP's other recent activity, and whether the spike window contained other transactions before this can be resolved either way.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e0e6fd82-480d-4b2c-9869-cd23b68f9599",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e0e6fd82-480d-4b2c-9869-cd23b68f9599",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike-window timing signal, and the overall rule engine score is low (15)."
+        },
+        {
+          "txn_id": "e0e6fd82-480d-4b2c-9869-cd23b68f9599",
+          "signal": "transaction_field",
+          "detail": "A single successful card payment of 4,439.89 to a subscription SaaS merchant (m_004) from Indore, with no linked cluster or shared-network group provided for the device, IP, or card BIN."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only positive indicator is a single spike-window hit with a low overall score, and no cluster or shared-network context was supplied to corroborate it. A relatively large but plausible subscription SaaS charge falling inside a busy time window is just as consistent with normal activity as with fraud, so the evidence does not support resolving this either way. An investigator should next pull the account's own history on this device, IP, and card BIN to see whether the amount and timing are typical for this customer.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "7a412836-d386-4cb0-8394-825025392d13",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "7a412836-d386-4cb0-8394-825025392d13",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a velocity/spike window match, contributing a low overall rule engine score of 15 with no corroborating rules."
+        },
+        {
+          "txn_id": "7a412836-d386-4cb0-8394-825025392d13",
+          "signal": "transaction_field",
+          "detail": "Amount of 1691.19 on a food_delivery merchant (m_013) is high for the category, but the transaction succeeded and no device, IP, BIN, or geo signal was flagged alongside it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction triggered only a single spike-window rule with a low score, and no cluster or shared-network context was attached to it. The one genuinely odd attribute is a high ticket amount for a food-delivery merchant, which on its own is just as consistent with a large legitimate group order as with fraud. An investigator should next check this card BIN and device's own history for repeat high-value food-delivery activity and any subsequent chargeback before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4cc8b64a-382c-4459-a9cf-d66d7659daa3",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4cc8b64a-382c-4459-a9cf-d66d7659daa3",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction: it fell inside an elevated-volume time window, which on its own does not distinguish fraud from ordinary bursts of legitimate travel bookings."
+        },
+        {
+          "txn_id": "4cc8b64a-382c-4459-a9cf-d66d7659daa3",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are unremarkable in isolation: a 594.14 UPI payment to travel merchant m_007 from device dev_22694887 / IP 220.29.142.98 in Lucknow, completed successfully, with no linked cluster or shared-network group provided."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight timing rule (spike_window) fired, producing a low engine score, and no cluster or shared-device/IP network context was supplied to corroborate it. A mid-size travel purchase falling in a busy window is just as consistent with normal activity as with fraud, so the evidence cannot resolve this either way. Next steps for an investigator: pull the account's prior history on this device and payment instrument, and check whether other transactions in the same spike window share the device, IP, or merchant.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "9adcd6ec-30fb-4066-b9fd-529b9735b5ed",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "9adcd6ec-30fb-4066-b9fd-529b9735b5ed",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is spike_window, contributing a low overall rule engine score of 15; no corroborating rules fired."
+        },
+        {
+          "txn_id": "9adcd6ec-30fb-4066-b9fd-529b9735b5ed",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a relatively high-value home_goods card purchase (3332.47) at m_002 from device dev_11823668 / IP 154.6.33.101 in Kochi, completed with status success, with no linked cluster or shared-network group provided for comparison."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction fired only a single low-weight velocity signal (spike_window) and carries no cluster, device-sharing, or network associations in the bundle, so the elevated amount alone is just as consistent with a legitimate large home goods purchase as with fraud. There is no comparative history for the card BIN, device, or IP in the evidence to distinguish the two. An investigator should next pull the account's prior transaction history and check whether the device and IP have appeared on other accounts before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "782f82d4-833b-4582-96ad-1f5f363472f1",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "782f82d4-833b-4582-96ad-1f5f363472f1",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction was spike_window, contributing a low overall rule engine score of 15."
+        },
+        {
+          "txn_id": "782f82d4-833b-4582-96ad-1f5f363472f1",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "The subject shares IP 84.185.225.82 with cluster ipinfo_0a9c3624, which was reviewed and explicitly not treated as a ring (4 transactions, 4 distinct customers, 4 distinct devices)."
+        },
+        {
+          "txn_id": "603c2a51-3855-4b93-b9b6-cc8a8a815bda",
+          "signal": "transaction_field",
+          "detail": "Same-IP neighbor ~1 hour earlier: netbanking, 2718.99, merchant m_019 (subscription_saas), different device dev_12195205 and card BIN 402455 \u2014 no device or instrument overlap with the subject."
+        },
+        {
+          "txn_id": "79362552-7c2b-497c-a85b-c1699bcf7765",
+          "signal": "transaction_field",
+          "detail": "Same-IP neighbor ~19 minutes after the subject: upi, 3087.51, merchant m_022 (electronics), distinct device dev_41625529 and BIN 402678 \u2014 differing payment method and merchant category."
+        },
+        {
+          "txn_id": "63a1bcea-eb08-4424-9b93-2c92aa16130c",
+          "signal": "transaction_field",
+          "detail": "Same-IP neighbor earlier the same day for only 51.35 at a travel merchant on a separate device, showing a mixed, low-uniformity pattern rather than coordinated testing."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only distinguishing signals are a low-weight spike_window hit and co-occurrence on an IP that reviewers already examined and declined to treat as a ring. The four same-IP transactions use four different devices, card BINs, merchants, categories, payment methods and amounts, which is at least as consistent with a shared or NAT'd network in Lucknow as with coordinated abuse. An investigator could next check whether the subject's device, customer, or funding instrument appears in any other elevated-risk activity, since IP proximity alone does not resolve this case.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "3f430a52-3164-46a7-92f4-ad6571be4eb8",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "3f430a52-3164-46a7-92f4-ad6571be4eb8",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is a velocity/spike window hit, producing a low engine score of 15 with no corroborating rule."
+        },
+        {
+          "txn_id": "3f430a52-3164-46a7-92f4-ad6571be4eb8",
+          "signal": "transaction_field",
+          "detail": "Subject is a 2010.08 card payment in the food_delivery category at 04:01 local, which is an unusual amount and hour for the category but is not corroborated by any other signal."
+        },
+        {
+          "txn_id": "70e51869-6d9c-4f25-bddd-9ea23a0b4c0c",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 126.160.51.101 with the subject roughly 1.5 hours earlier, but uses a different device, different customer, wallet payment and a fashion merchant."
+        },
+        {
+          "txn_id": "6a786996-5def-447c-9311-1f2ad36ec533",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Same IP and city but a distinct device, distinct card BIN and an electronics merchant about six hours later - no device or instrument overlap with the subject."
+        },
+        {
+          "txn_id": "dd784937-d8dd-4f57-8e16-6c2a00c54155",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Same IP, distinct customer/device, UPI payment at a pharmacy merchant; the four-transaction IP group was reviewed and explicitly not treated as a ring."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only affirmative signal on the subject transaction is a single spike-window hit at a low score, and the shared-IP group it belongs to has four distinct customers on four distinct devices across four unrelated merchant categories and payment types - a pattern equally consistent with a shared/NAT residential or ISP address in Indore, which is why it was reviewed and not flagged as a ring. There is no device, card BIN, or customer overlap tying the subject to any other member. An investigator could next check whether the IP is a known carrier-grade NAT range and whether the subject's device or card BIN appears in any confirmed-fraud history outside this bundle.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "6a786996-5def-447c-9311-1f2ad36ec533",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "6a786996-5def-447c-9311-1f2ad36ec533",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is a volume/timing spike window, producing a low rule-engine score of 15 with no corroborating fraud rule."
+        },
+        {
+          "txn_id": "70e51869-6d9c-4f25-bddd-9ea23a0b4c0c",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 126.160.51.101 with the subject but uses a different device, wallet payment, different BIN and a fashion merchant; the shared-IP group was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "3f430a52-3164-46a7-92f4-ad6571be4eb8",
+          "signal": "transaction_field",
+          "detail": "Same IP and city (Indore) but different device (dev_37598828), different card BIN (481890) and a food_delivery merchant, consistent with unrelated users behind a shared/NAT address."
+        },
+        {
+          "txn_id": "dd784937-d8dd-4f57-8e16-6c2a00c54155",
+          "signal": "transaction_field",
+          "detail": "Same IP roughly 27 minutes after the subject, but UPI payment at a pharmacy merchant on a separate device, and its ~2111.68 amount is unlike the subject's 923.08 \u2014 no shared card, device, or merchant linkage."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only linkage is a single IP address shared by four transactions that each use distinct devices, customers, payment methods, card BINs and merchant categories \u2014 a pattern already reviewed and not flagged as a ring, and equally explainable by a shared or carrier-NAT address in the same city. The subject's sole fired rule is a low-weight spike window, and its amount and merchant do not match the other members. An investigator should next check whether the IP is a known shared/mobile-carrier range and whether the subject's device or card BIN appears in any confirmed-fraud history.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "b1e9583a-0196-4751-852d-b4dbba4a6f4c",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "b1e9583a-0196-4751-852d-b4dbba4a6f4c",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction: 2896.17 wallet payment at gaming merchant m_011 from device dev_38717503, IP 80.149.2.29, city Bengaluru at 05:25 on 2026-08-23."
+        },
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "geo_anomaly",
+          "detail": "Same device dev_38717503 used 56.6 minutes later in Lucknow, 1578.2 km away, implying an impossible travel speed of ~1673 km/h."
+        },
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "transaction_field",
+          "detail": "Paired transaction differs in merchant category (pharmacy), payment method (netbanking with card BIN 521678) and IP (167.2.35.38), but both transactions succeeded with no failure or dispute signal present."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only anomaly is a two-transaction geo-velocity pair on one shared device, and the implied speed is impossible for physical travel. However, this pattern is equally consistent with benign causes such as VPN/proxy or IP-geolocation error on a single customer's device, and there are no supporting signals (no ring linkage, no failed attempts, no unusual amount or payment-method reuse) to distinguish account takeover from normal use. An investigator should next check the customer's historical location and device footprint, whether both payment instruments are long-established on this account, and whether either IP is a known proxy range.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction (Lucknow, pharmacy, 3025.80, netbanking) is the second leg of a same-device geo anomaly cluster with an implied travel speed of ~1673 km/h over 1578 km in ~57 minutes."
+        },
+        {
+          "txn_id": "b1e9583a-0196-4751-852d-b4dbba4a6f4c",
+          "signal": "geo_anomaly",
+          "detail": "Earlier leg on the same device dev_38717503 at 05:25 in Bengaluru (gaming, 2896.17, wallet, different IP 80.149.2.29), making physical travel to Lucknow by 06:22 implausible."
+        },
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "spike_window",
+          "detail": "Transaction also fell inside a short-interval activity spike window, but only two same-device transactions are present in the cluster."
+        },
+        {
+          "txn_id": "4f89ca31-5f0d-4a0a-8212-6e72885a9db5",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shared IP 167.2.35.38 was reviewed and explicitly not treated as a ring; this failed grocery card attempt is ~3 hours later on a different device and customer."
+        },
+        {
+          "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Second failed attempt on the same reviewed-but-unflagged IP, again a distinct customer/device/card BIN, so it does not corroborate the subject transaction."
+        },
+        {
+          "txn_id": "4aa947b1-3a23-4f1e-b514-c3dec58be803",
+          "signal": "transaction_field",
+          "detail": "Third IP co-occurrence is a small successful food-delivery payment from a different device and customer, consistent with a shared or dynamic IP rather than coordinated abuse."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only substantive signal is a two-transaction impossible-travel pair on device dev_38717503 (Bengaluru to Lucknow in under an hour), which is suspicious but equally consistent with VPN/proxy or IP-derived city labeling, since the two legs used different IPs, payment methods, and merchant categories. The shared-IP group was reviewed and explicitly not treated as a ring, and its members are different customers, devices, and card BINs hours later, so it adds no corroboration. An investigator should next verify the customer's true location/device history for c_0057 and whether the Bengaluru-side IP is a known proxy range before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4aa947b1-3a23-4f1e-b514-c3dec58be803",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4aa947b1-3a23-4f1e-b514-c3dec58be803",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is a volume/velocity spike window, producing a low engine score of 15 with no other corroborating signal."
+        },
+        {
+          "txn_id": "4aa947b1-3a23-4f1e-b514-c3dec58be803",
+          "signal": "transaction_field",
+          "detail": "Subject is a 310.20 food-delivery netbanking payment in Lucknow that succeeded \u2014 a low-value, low-risk profile that does not match a typical cash-out or card-testing pattern."
+        },
+        {
+          "txn_id": "4f89ca31-5f0d-4a0a-8212-6e72885a9db5",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares only the IP 167.2.35.38 with the subject; different device, different card BIN, different merchant category (grocery), and it failed \u2014 the shared IP group was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Also links to the subject only via the same IP, with a distinct device and BIN and a fashion merchant, occurring over two hours later."
+        },
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Fourth member of the same IP group (pharmacy, netbanking, successful) with its own device and customer \u2014 the cluster shows 4 transactions across 4 distinct customers and 4 distinct devices, consistent with a shared/NAT address."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only affirmative signal on this transaction is a single spike-window hit with a low engine score, and the sole network link to other activity is an IP address that the engine already reviewed and declined to treat as a ring because all four transactions come from different customers, devices, card BINs, and merchant categories. A shared IP in one city with fully distinct devices and customers is just as consistent with a NAT/ISP-shared address as with coordinated abuse, and the subject's own attributes (small food-delivery amount, successful netbanking payment) show no independent risk. An investigator should next check whether this IP is a known carrier/NAT range and whether the subject's customer or device shows any velocity or chargeback history beyond this single window.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4f89ca31-5f0d-4a0a-8212-6e72885a9db5",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4f89ca31-5f0d-4a0a-8212-6e72885a9db5",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is a burst/velocity spike window, producing a low engine score of 15 on its own."
+        },
+        {
+          "txn_id": "4aa947b1-3a23-4f1e-b514-c3dec58be803",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "A netbanking food-delivery payment of 310.20 succeeded from the same IP about 5 minutes before the subject transaction, but on a different device and card BIN, which is what drives the spike window rather than any shared credential."
+        },
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Same-IP pharmacy payment earlier the same morning, successful, distinct customer/device/BIN \u2014 consistent with a shared or NAT'd address rather than one actor."
+        },
+        {
+          "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+          "signal": "transaction_field",
+          "detail": "Same-IP fashion transaction also ended in failed status, but hours later on a separate device and BIN, so the two failures are not a tight sequence on shared credentials."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only linkage is a shared IP address that the cluster review explicitly examined and did not treat as a ring: all four transactions come from distinct customers, devices, and card BINs in the same city, which is the normal pattern for a shared or carrier-NAT address. The single fired rule is a spike window driven by an unrelated same-IP payment about five minutes earlier, and the subject's failed status is not corroborated by any card, device, or amount-pattern reuse. An investigator should next check whether this IP is a known shared/NAT range and whether the subject's device or card BIN appears in any failure sequence elsewhere.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject is a failed netbanking payment of 2120.81 at a fashion merchant from Lucknow on device dev_72275279; this is the only rule that fired and the overall rule score is low (20)."
+        },
+        {
+          "txn_id": "5847f86a-7760-4cba-ae81-a312e04c66a8",
+          "signal": "geo_anomaly",
+          "detail": "Same device dev_72275279 transacted successfully in Chennai 33.5 minutes later, 1529.6 km away, implying ~2740 km/h travel \u2014 physically impossible, but the pair is only 2 transactions and the second one is a legitimate-looking travel-category card purchase."
+        },
+        {
+          "txn_id": "39973401-1216-4776-8003-dfe9d4e1fc2f",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "IP 167.2.35.38 was reviewed and explicitly not treated as a ring: 4 transactions across 4 distinct customers and 4 distinct devices, all in Lucknow, consistent with a shared/NAT egress IP rather than coordinated abuse."
+        },
+        {
+          "txn_id": "4aa947b1-3a23-4f1e-b514-c3dec58be803",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Low-value food delivery netbanking payment on a different device and card BIN from the same IP, succeeded \u2014 no shared instrument or device with the subject."
+        },
+        {
+          "txn_id": "4f89ca31-5f0d-4a0a-8212-6e72885a9db5",
+          "signal": "transaction_field",
+          "detail": "Another failed transaction from the same IP, but on a different device, card BIN, customer and payment method, so it does not corroborate a common actor with the subject."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only substantive signal is a single impossible-travel pair on device dev_72275279 (Lucknow to Chennai in 33.5 minutes), which is suspicious but can also be produced by IP-based geolocation error, VPN/proxy use, or a shared device, and the follow-on transaction succeeded at a normal travel merchant. The shared-IP group was already reviewed and not treated as a ring, and none of those transactions share a device, card BIN, or customer with the subject, so there is no corroborating link. An investigator should next check the customer's historical city footprint for c_0191, whether device dev_72275279 is shared or reassigned, and the geolocation source for the Chennai transaction before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "5847f86a-7760-4cba-ae81-a312e04c66a8",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "5847f86a-7760-4cba-ae81-a312e04c66a8",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction (Chennai, card, 2047.66, travel, success) shares device dev_72275279 with an earlier transaction in a distant city, producing an implied travel speed of 2740.5 km/h over 1529.6 km in 33.5 minutes."
+        },
+        {
+          "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+          "signal": "geo_anomaly",
+          "detail": "Prior member of cluster geo_6cb41b28: same device, 33.5 minutes earlier in Lucknow, a failed netbanking payment of 2120.81 at a fashion merchant."
+        },
+        {
+          "txn_id": "cf222f09-5850-4517-b644-85ecabf1818a",
+          "signal": "transaction_field",
+          "detail": "The two records differ in IP (167.2.35.38 vs 129.88.25.139), merchant, category and payment method (netbanking vs card), so the city mismatch rests entirely on IP-derived geolocation rather than any confirmed card/account overlap."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse signal is a two-transaction impossible-travel pair on the same device, and the city difference is derived from differing IP addresses, which is equally consistent with a VPN, proxy, or mobile-network geolocation artifact as with account takeover. There is no corroborating cluster, no shared-card or ring evidence, and the rules engine score is low, so the pattern is not separable from coincidence on the evidence provided. Next steps: confirm the customer's registered location and IP history for dev_72275279, and review whether the failed netbanking attempt shortly before a successful card payment of a similar amount reflects a normal retry by the legitimate account holder.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "64e6ff60-b931-42df-87ec-80b73bccca58",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "64e6ff60-b931-42df-87ec-80b73bccca58",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is a spike-window timing rule, yielding a low engine score of 15 with no corroborating rule."
+        },
+        {
+          "txn_id": "ca428260-0016-48ee-9b2e-cde17915ec70",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 209.249.39.69 with the subject but uses a different device, card BIN, payment method and merchant category; the cluster was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "95eb7244-cdfc-4667-a4f5-bc823d543846",
+          "signal": "transaction_field",
+          "detail": "Shares card BIN 521678 with the subject, but BIN overlap alone is a weak link since the device, payment method and merchant differ."
+        },
+        {
+          "txn_id": "dcc30cf4-9011-4701-b360-d674cac35e30",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Fourth member of the same-IP group: 4 transactions across 4 distinct customers and 4 distinct devices in one city, consistent with a shared or NAT'd address."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The subject transaction fired only a single low-weight timing rule, and the only linkage evidence is a shared IP address that was already reviewed and explicitly not flagged as a ring \u2014 four transactions from four distinct customers and devices in the same city, spread over roughly six hours across unrelated merchant categories and payment methods, which is equally consistent with a shared/NAT'd network. A partial card-BIN overlap with one other transaction is too weak to establish a common actor on its own. An investigator should next check whether the IP resolves to a shared gateway and whether any customer, device, or full card identifiers actually repeat across these records.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4973ae6c-35f7-4f65-a261-847d14f8e21d",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4973ae6c-35f7-4f65-a261-847d14f8e21d",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction in Pune at 21:59 on dev_69287665 is the first leg of the only geo-anomaly pair found for customer c_0252 (512 km, 38.5 min gap, implied speed ~798 km/h)."
+        },
+        {
+          "txn_id": "ddde5059-2732-462a-96ec-75f176755c91",
+          "signal": "geo_anomaly",
+          "detail": "Second leg: same device dev_69287665 and same card BIN 402678 transacting in Indore 38.5 minutes later, but via netbanking at a different merchant and from a different IP, which is equally consistent with IP/geo mislocation or a network handoff as with account takeover."
+        },
+        {
+          "txn_id": "6b1d93f6-09ff-4dbe-a2d4-629d3b61c1f3",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 5.0.164.43 with the subject but a different customer, device (dev_18446268) and BIN, same city (Pune) \u2014 reviewed and explicitly not treated as a ring, consistent with a shared/NAT address."
+        },
+        {
+          "txn_id": "f2fc1d8c-eb3f-4dd5-847b-efa312c14a04",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Another same-IP, same-city Pune transaction with distinct customer/device/BIN and an unrelated merchant category (grocery); no device or card overlap with the subject."
+        },
+        {
+          "txn_id": "aef2501a-b49b-4422-8e35-6c1d647a5c25",
+          "signal": "transaction_field",
+          "detail": "Fourth same-IP transaction is a low-value wallet payment on a distinct device and BIN, showing the IP group has no shared payment instrument or device linking it to the subject."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only substantive signal is a single two-transaction impossible-travel pair on the same device and same card BIN, which is consistent with either account misuse or ordinary IP-based geolocation error, and the shared-IP group was already reviewed and found to have no overlapping devices, cards, or customers. With one low-scoring rule and no corroborating link, chargeback, or failure pattern, the evidence does not separate fraud from coincidence. An investigator should next check whether customer c_0252 has a travel or VPN history, whether the Indore IP belongs to a mobile carrier, and whether the subscription_saas merchant m_016 shows any dispute activity on BIN 402678.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "ddde5059-2732-462a-96ec-75f176755c91",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4973ae6c-35f7-4f65-a261-847d14f8e21d",
+          "signal": "geo_anomaly",
+          "detail": "Earlier transaction at 21:59 on device dev_69287665 was geolocated to Pune, 512 km from the subject transaction's Indore location, with only a 38.5 minute gap (implied speed 798.1 km/h)."
+        },
+        {
+          "txn_id": "ddde5059-2732-462a-96ec-75f176755c91",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction at 22:37 in Indore shares device dev_69287665 with the Pune transaction, which is what triggered the only fired rule."
+        },
+        {
+          "txn_id": "ddde5059-2732-462a-96ec-75f176755c91",
+          "signal": "transaction_field",
+          "detail": "Subject is a 5013.99 electronics purchase paid by netbanking from IP 27.199.191.141, while the paired transaction was a 3871.35 SaaS subscription paid by card from IP 5.0.164.43; both share card BIN 402678 and both succeeded."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only anomaly is a single same-device pair whose city labels imply impossible travel, but the cluster contains just two successful transactions on the same device and card BIN belonging to one customer, which is equally consistent with a VPN, proxy, or mobile-network IP causing an inaccurate geolocation. There are no chargebacks, no repeated velocity pattern, and no other flagged clusters or shared-network rings to corroborate takeover, so the evidence does not resolve either way. An investigator should next check whether the 5.0.164.43 IP is a known VPN/hosting range, whether device dev_69287665 has prior legitimate history for customer c_0252, and whether the netbanking credential and shipping details on the electronics order match the customer's established profile.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "3bedb3f5-1532-4ce6-b8f1-e227d7c45aa9",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "3bedb3f5-1532-4ce6-b8f1-e227d7c45aa9",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction: 5,183.53 wallet payment at a fashion merchant in Pune from device dev_16532453, and the only rule that fired on it was the same-device geography anomaly (engine score 20)."
+        },
+        {
+          "txn_id": "3ee8ad87-b2c6-4dc6-91be-26dd129b008b",
+          "signal": "geo_anomaly",
+          "detail": "Same device dev_16532453 transacted in Delhi 56.9 minutes later (1,175.2 km apart, implied speed 1,239 km/h), but the pair is only 2 transactions and the two records use different IPs (76.251.230.153 vs 93.227.68.209), so the city mismatch could be an IP-geolocation/VPN artifact rather than travel."
+        },
+        {
+          "txn_id": "ddaa034a-c11e-4632-8390-151288e6681c",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares the subject's IP 76.251.230.153 but belongs to a different customer and device (dev_35619003) with a small education-category amount; the IP group was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "20ec48be-26f6-47ae-afc3-8872c715b5ea",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Another distinct customer/device (dev_48872746) on the same Pune IP, consistent with a shared/NAT address rather than coordinated activity."
+        },
+        {
+          "txn_id": "c0d7a82f-aa8a-41b8-b947-00ef6ac336ba",
+          "signal": "transaction_field",
+          "detail": "Fourth IP-group record uses a different payment method (UPI), different card BIN and device, with no overlap in device or card with the subject transaction."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only substantive signal is a two-transaction impossible-travel pair on the same device, and the two records ride on different IP addresses, so the Pune-to-Delhi jump is equally explainable by IP-based geolocation (VPN/proxy or carrier routing) as by account takeover. The shared IP group contributes nothing corroborating: it is four different customers on four different devices with unrelated merchants and payment methods, and was already reviewed and not treated as a ring. An investigator should next check whether the customer's device has prior legitimate cross-city or VPN usage and whether the Delhi travel purchase matches their history before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "3ee8ad87-b2c6-4dc6-91be-26dd129b008b",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "3ee8ad87-b2c6-4dc6-91be-26dd129b008b",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject travel purchase of 5377.31 in Delhi at 23:18 on device dev_16532453, the same device used 56.9 minutes earlier in a different city, giving an implied travel speed of 1239 km/h over 1175.2 km."
+        },
+        {
+          "txn_id": "3bedb3f5-1532-4ce6-b8f1-e227d7c45aa9",
+          "signal": "geo_anomaly",
+          "detail": "Paired member of cluster geo_8ad35729 for customer c_0022: a 5183.53 wallet fashion purchase in Pune at 22:21 from the same device but a different IP (76.251.230.153 vs 93.227.68.209)."
+        },
+        {
+          "txn_id": "3ee8ad87-b2c6-4dc6-91be-26dd129b008b",
+          "signal": "spike_window",
+          "detail": "Two high-value transactions (~5.2k and ~5.4k) on the same device inside a single ~57-minute window triggered the spike rule."
+        },
+        {
+          "txn_id": "3ee8ad87-b2c6-4dc6-91be-26dd129b008b",
+          "signal": "transaction_field",
+          "detail": "Subject record has a null card_bin despite a 'card' payment method, so the instrument cannot be compared against the wallet-funded 402312 BIN on the paired transaction."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only concrete pattern is a two-transaction impossible-travel pair on one device for customer c_0022, with two large purchases about an hour apart and a low overall rule score of 35. That pattern is equally consistent with benign explanations such as IP-derived city labels, a VPN/proxy or carrier IP change, or a shared household device, and there is no corroborating ring, no repeat-device network, and no card BIN on the subject record to compare. An investigator should next confirm whether the city values are IP-derived or merchant-declared, check the customer's normal travel and spend baseline, and verify the instrument behind the null card_bin before treating the pair as account takeover.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "ddaa034a-c11e-4632-8390-151288e6681c",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "ddaa034a-c11e-4632-8390-151288e6681c",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction is a spike-window timing rule (engine score 15), a weak standalone indicator for an 845.72 netbanking education payment that completed successfully."
+        },
+        {
+          "txn_id": "3bedb3f5-1532-4ce6-b8f1-e227d7c45aa9",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 76.251.230.153 roughly an hour earlier, but on a different device, different card BIN, wallet payment and a fashion merchant \u2014 no linkage beyond the IP."
+        },
+        {
+          "txn_id": "20ec48be-26f6-47ae-afc3-8872c715b5ea",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Same-IP food_delivery wallet transaction about an hour later from a distinct device/customer; the cluster of 4 transactions has 4 distinct customers and 4 distinct devices and was reviewed without being treated as a ring."
+        },
+        {
+          "txn_id": "c0d7a82f-aa8a-41b8-b947-00ef6ac336ba",
+          "signal": "transaction_field",
+          "detail": "Fourth same-IP transaction uses UPI with yet another BIN and merchant, all in Pune with success status \u2014 amounts and methods are dispersed rather than showing a repeated testing or cash-out pattern."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only affirmative signal on the subject transaction is a weak spike-window timing rule, and the sole shared attribute with the other three transactions is an IP address that the engine already reviewed and did not flag as a ring. With four distinct customers on four distinct devices using different merchants, categories, payment methods and BINs, the pattern is equally consistent with a shared or carrier-grade NAT IP in Pune as with coordinated abuse. An investigator should next check whether that IP is a known shared/ISP range and whether the device and customer on this transaction have any prior history or chargebacks.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "005ec7e6-f2d4-402a-ba09-cbdc410971b1",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "005ec7e6-f2d4-402a-ba09-cbdc410971b1",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction in Pune at 23:47:33 on dev_76779224 is the first leg of a two-transaction geo-anomaly pair (515.5 km apart, 54.1 min gap, implied speed 571.8 km/h)."
+        },
+        {
+          "txn_id": "750b5f92-1ebb-46e4-bc5a-ccbc578d9941",
+          "signal": "geo_anomaly",
+          "detail": "Second leg in Indore at 00:41:39 on the same device dev_76779224 for customer c_0068; the cluster contains only these two transactions, so there is no wider pattern to corroborate."
+        },
+        {
+          "txn_id": "750b5f92-1ebb-46e4-bc5a-ccbc578d9941",
+          "signal": "transaction_field",
+          "detail": "Shares the same card_bin 481567 and device_id as the subject, but differs in merchant (m_006 food_delivery vs m_004 subscription_saas), payment method (netbanking vs wallet), and IP (94.227.2.127 vs 179.50.151.62); both succeeded at ordinary amounts."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only substantive signal is a single two-transaction geo anomaly: the same device and card BIN used 515 km apart within 54 minutes, an implied speed that air travel could approach but not comfortably explain. However, the differing IP addresses are equally consistent with mobile/VPN network changes or IP geolocation error, both transactions are normal-value successes on unrelated merchants, and there is no third transaction, shared-network ring, or repeat pattern to distinguish account takeover from legitimate travel. An investigator should next check the customer's historical travel and IP footprint for c_0068 and whether either merchant saw follow-on activity on this device.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "750b5f92-1ebb-46e4-bc5a-ccbc578d9941",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "750b5f92-1ebb-46e4-bc5a-ccbc578d9941",
+          "signal": "geography_anomaly_same_device",
+          "detail": "Subject transaction in Indore at 00:41 on 2026-08-25 from dev_76779224, the only rule fired, with a low overall engine score of 20."
+        },
+        {
+          "txn_id": "005ec7e6-f2d4-402a-ba09-cbdc410971b1",
+          "signal": "geo_anomaly",
+          "detail": "Same device (dev_76779224) and same card BIN (481567) used in Pune 54.1 minutes earlier; cluster geo_b9f372dc reports 515.5 km apart, implying 571.8 km/h travel."
+        },
+        {
+          "txn_id": "5afca16d-2f1e-4283-8967-a7506b4b6b0e",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Shares IP 94.227.2.127 with the subject but uses a different customer, device (dev_39877063) and BIN; cluster ipinfo_23bb5ade was reviewed and explicitly not treated as a ring."
+        },
+        {
+          "txn_id": "afd28a81-2c89-47cd-8255-4ae3a74ec7a4",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Another distinct customer/device on the same IP roughly 47 minutes after the subject; no device, card, or merchant overlap with the subject."
+        },
+        {
+          "txn_id": "e1a4aec1-d8da-421c-8ae1-9a006023bfca",
+          "signal": "ip_only_reviewed_not_flagged",
+          "detail": "Fourth distinct customer/device on IP 94.227.2.127, consistent with a shared or carrier-grade NAT address rather than a coordinated group."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only substantive signal is an impossible-travel pattern on one device between a Pune transaction and this Indore transaction 54 minutes later, which is a two-transaction cluster and is equally consistent with IP/geolocation error, a VPN or proxy, or a legitimately shared device. The shared-IP group was reviewed and not treated as a ring, and its members have no overlapping customer, device, card BIN, or merchant with the subject, so it adds little. An investigator should next confirm the geolocation source for both transactions for customer c_0068 and check whether that device has prior legitimate activity in either city.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "a5c0d6cb-c697-4242-82ab-21ab118ead68",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "a5c0d6cb-c697-4242-82ab-21ab118ead68",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a spike_window match, with a low overall rule engine score of 15 and no supporting cluster or shared-network context."
+        },
+        {
+          "txn_id": "a5c0d6cb-c697-4242-82ab-21ab118ead68",
+          "signal": "transaction_field",
+          "detail": "Transaction fields are unremarkable on their own: a 478.79 wallet purchase at fashion merchant m_005 from device dev_47554766 / IP 104.104.168.46 in Chennai, completed successfully."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal present is a single spike_window hit with a low score, and there is no cluster, device-sharing, or network evidence tying this transaction to known fraud activity. A mid-sized wallet purchase at a fashion merchant is equally consistent with normal customer behavior during a busy period. An investigator could next review this device's and wallet's longer transaction history and the merchant's baseline volume during that window to see whether the spike is genuinely anomalous.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "ea128b89-38cb-417f-bb35-3cf67f703029",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "ea128b89-38cb-417f-bb35-3cf67f703029",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was spike_window, and the rule engine score is low (15); no cluster or shared-network context was supplied to corroborate it."
+        },
+        {
+          "txn_id": "ea128b89-38cb-417f-bb35-3cf67f703029",
+          "signal": "transaction_field",
+          "detail": "Transaction fields are unremarkable on their own: a 226.01 netbanking payment at a fashion merchant (m_017) from Hyderabad, single device dev_92166730 and IP 75.195.189.122, status success, with no card BIN to cross-check."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse indicator is a single low-weight spike_window hit, and the transaction's own fields (moderate amount, ordinary fashion merchant, netbanking, consistent city) look routine. With no cluster context, no shared-device or shared-IP grouping, and no comparison transactions to cite, the spike timing is just as explainable by normal traffic bursts as by fraud. An investigator should next pull the surrounding activity for device dev_92166730, IP 75.195.189.122, and merchant m_017 within the spike window to see whether this transaction is part of a broader pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "f7b0d375-9eae-49c0-b831-7392e6482fec",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "f7b0d375-9eae-49c0-b831-7392e6482fec",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, contributing a low overall rule engine score of 15, with no cluster or shared-network context attached."
+        },
+        {
+          "txn_id": "f7b0d375-9eae-49c0-b831-7392e6482fec",
+          "signal": "transaction_field",
+          "detail": "A 1987.79 UPI payment at a food_delivery merchant (m_006) in Mumbai is high for the category, but on its own it is equally consistent with a large legitimate group or catering order."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only anomaly is a single spike_window hit with a low engine score, and the bundle contains no cluster matches or shared device/IP network groups to corroborate it. The elevated amount for a food-delivery purchase is notable but just as explainable as a legitimate large order, so the evidence does not support a fraud or clean determination. An investigator should next check this device, IP, and payment instrument's own history for repeat high-value activity in the same short window.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "884dbb7d-7850-4253-8d48-57cf0c12799f",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "884dbb7d-7850-4253-8d48-57cf0c12799f",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction; it indicates the payment fell inside a burst/volume window, but no linked transactions or cluster context were supplied to show the subject is part of that burst rather than incidental to it."
+        },
+        {
+          "txn_id": "884dbb7d-7850-4253-8d48-57cf0c12799f",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a 2417.87 UPI payment at pharmacy merchant m_003 from device dev_93106474 / IP 218.30.203.202 in Mumbai, status success. The amount is high for the category but nothing in the fields is internally inconsistent or corroborated by any other record."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight rule (spike_window) fired, the rules engine score is low, and no cluster or shared-network context was provided to link this payment to any other activity. A somewhat large pharmacy UPI payment during a busy window is equally consistent with ordinary customer behavior, so the evidence cannot support either a fraud or clean finding. An investigator should next pull the device's and IP's recent transaction history and the merchant's baseline ticket size to see whether the spike window reflects a coordinated burst or normal traffic.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e01eb980-2c23-47a8-8321-cc19d9682280",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e01eb980-2c23-47a8-8321-cc19d9682280",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is spike_window, contributing a low overall rules-engine score of 15, with no supporting cluster or shared-network matches."
+        },
+        {
+          "txn_id": "e01eb980-2c23-47a8-8321-cc19d9682280",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a relatively high-value travel purchase (3861.43) via UPI at 01:08 local time from Lucknow on device dev_73499078, which is notable but not corroborated by any other signal in the bundle."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal against this transaction is a single spike_window hit with a low rules score, and the evidence bundle contains no cluster, device-sharing, or network corroboration. A high-value late-night travel purchase is equally consistent with legitimate booking behavior, so the evidence cannot resolve the case either way. An investigator should next look at this device's and payer's prior travel-merchant history and whether the spike window contains other related activity.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "f345a47c-24fe-4409-8030-9cbca1ae29c0",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal on this transaction is a single low-weight velocity/spike_window hit with a rules score of 15, and there is no cluster context, shared-device group, or linked-transaction history in the bundle to corroborate it. A mid-sized travel purchase on UPI in the cardholder's stated city is just as explainable by ordinary late-night booking behavior as by fraud. An investigator should next pull this device and IP's longer transaction history and any prior travel-merchant activity for the same account to see whether the spike is habitual or genuinely anomalous.",
+      "confidence": 0.167,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "884a76e4-fe14-4fc2-9989-960bb564e75f",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "884a76e4-fe14-4fc2-9989-960bb564e75f",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was spike_window, indicating the transaction fell inside a short-term burst of activity; on its own it carries a low rule engine score (15) and no corroborating rule."
+        },
+        {
+          "txn_id": "884a76e4-fe14-4fc2-9989-960bb564e75f",
+          "signal": "transaction_field",
+          "detail": "Transaction fields are atypical for the stated category: 4427.92 via netbanking at a food_delivery merchant (m_024) at 01:30 local time in Indore, but no comparison history or linked records were provided to judge whether this deviates from the account's norm."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only supporting signal is a single spike_window hit with a low score, and there is no cluster context, shared-device/IP network, or peer transaction history in the bundle to corroborate it. The unusually large amount and off-hours timing for a food-delivery merchant are noteworthy but are equally explainable as a legitimate outlier without baseline data. An investigator should next pull this device/IP/card BIN's prior transaction history and the merchant's normal ticket-size distribution to determine whether this transaction is genuinely anomalous.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "1009748c-0b91-4dc6-858c-c25d2a919c28",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "1009748c-0b91-4dc6-858c-c25d2a919c28",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike-window timing signal, which alone does not distinguish coordinated abuse from an ordinary burst of activity."
+        },
+        {
+          "txn_id": "1009748c-0b91-4dc6-858c-c25d2a919c28",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are unremarkable on their own: a $226.29 netbanking payment to a subscription SaaS merchant (m_019) from a single device and IP in Lucknow, with no card BIN and no linked cluster or shared-network group in the bundle."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only adverse indicator is a single low-weight spike-window hit, and the rules engine returned no cluster or shared-network context that would corroborate coordinated activity. The transaction's own fields are consistent with an ordinary subscription payment, so the evidence is equally explainable as normal behavior. An investigator would need additional history for this device, IP, or merchant account before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "f7a169b0-56bf-4280-994e-bf2fe2602124",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "f7a169b0-56bf-4280-994e-bf2fe2602124",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was a velocity/spike-window match, with a low overall rule engine score of 15 and no supporting cluster or shared-network findings."
+        },
+        {
+          "txn_id": "f7a169b0-56bf-4280-994e-bf2fe2602124",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are individually unremarkable: a successful netbanking travel purchase of 2708.69 from Kolkata; a high-value travel booking at 01:39 local time is consistent with ordinary customer behavior absent corroborating signals."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction fired only a single spike-window rule with a low score, and the evidence bundle contains no cluster matches, no shared-device or shared-IP ring findings, and no history to compare against. A one-off high-value travel booking by netbanking is just as explainable as normal customer activity as it is by fraud, so the case cannot be resolved on the available evidence. An investigator should next pull the account's prior transaction history and check whether the device and IP appear on other accounts before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "373ea66b-654a-46c1-923d-84b0b1d45b9c",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "373ea66b-654a-46c1-923d-84b0b1d45b9c",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, indicating it fell inside an elevated-volume time window; on its own this is a weak, environment-level signal rather than evidence tied to this account or device."
+        },
+        {
+          "txn_id": "373ea66b-654a-46c1-923d-84b0b1d45b9c",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are individually unremarkable but worth noting for follow-up: a 1456.64 UPI payment at a fashion merchant (m_005) in Delhi at 01:42 local time from device dev_24383378 / IP 171.205.48.129, completed with success status."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight rule (spike_window) fired, the engine score is low, and there is no cluster or shared-network context linking this transaction to any known fraud grouping. A high-value late-night purchase is equally consistent with ordinary customer behavior, so the evidence cannot support either a fraud or clean determination. An investigator could next check this device, BIN, and IP against the account's own historical purchase pattern and any subsequent chargeback or dispute activity.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "2ccdde5d-70f6-4202-b289-c1fb45440efa",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "2ccdde5d-70f6-4202-b289-c1fb45440efa",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is spike_window, contributing to a low overall rule engine score of 15, with no supporting cluster or shared-network matches."
+        },
+        {
+          "txn_id": "2ccdde5d-70f6-4202-b289-c1fb45440efa",
+          "signal": "transaction_field",
+          "detail": "A 2,423.27 wallet payment at a pharmacy merchant (m_003) at 02:30 local time in Lucknow is atypical for the category and hour, but no linked device, IP, or BIN history is provided to corroborate it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction triggered only a single low-weight velocity signal (spike_window) and has no cluster, ring, or shared-network associations in the bundle. The large off-hours pharmacy amount is unusual but is equally explainable as a legitimate one-off purchase without any account or device history to compare against. An investigator should pull the wallet/device (dev_91250733) and card BIN (414709) history around this window and check the merchant's normal ticket-size distribution before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "347a8447-b3ec-4780-9ce4-1bf7b6b00349",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "347a8447-b3ec-4780-9ce4-1bf7b6b00349",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is spike_window, indicating the transaction fell inside a short burst of activity; on its own it carries a low rule-engine score (15) and no corroborating rules."
+        },
+        {
+          "txn_id": "347a8447-b3ec-4780-9ce4-1bf7b6b00349",
+          "signal": "transaction_field",
+          "detail": "Card payment of 1765.44 in fashion at merchant m_000, timestamped 02:31 local, with card_bin missing from the record and no cluster or shared-network match returned for device dev_44949977 or IP 72.223.27.252."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "A single low-weight burst-timing rule fired and there is no cluster, device, or IP linkage to any other activity, so the pattern is just as consistent with a normal high-value purchase as with fraud. The missing card BIN also limits what can be checked. An investigator should look at the cardholder's own history at this merchant and price point, and confirm whether the spike window contains other transactions from the same device or IP before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "7cfd6fe4-51b3-43b1-a384-635c62b34df6",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "7cfd6fe4-51b3-43b1-a384-635c62b34df6",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike-window timing flag, producing a low overall rule engine score of 15 with no corroborating rules."
+        },
+        {
+          "txn_id": "7cfd6fe4-51b3-43b1-a384-635c62b34df6",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a failed wallet payment of 676.78 to a subscription SaaS merchant (m_004) at 02:32 local, from device dev_81277870 in Mumbai; no cluster, shared-device, or shared-IP linkage was provided."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal against this transaction is a single spike-window timing flag with a low engine score, and there is no cluster or shared-network context linking it to other activity. A failed off-hours wallet payment at a SaaS merchant is equally consistent with an ordinary declined subscription attempt, so the evidence cannot separate fraud from coincidence. An investigator could next check whether this device, wallet, or BIN produced repeated failed attempts across nearby time windows or other merchants.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "3dbf24a7-a4f8-403a-a750-c035b093ee00",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "3dbf24a7-a4f8-403a-a750-c035b093ee00",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was spike_window, contributing a low overall rule engine score of 15, with no cluster or shared-network corroboration."
+        },
+        {
+          "txn_id": "3dbf24a7-a4f8-403a-a750-c035b093ee00",
+          "signal": "transaction_field",
+          "detail": "Transaction is a 1310.16 netbanking payment at a grocery merchant (m_015) in Kochi at 02:34 local time; the amount and off-hours timing are atypical for the category but individually explainable and not corroborated by any other signal."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only fired rule is a single spike_window hit with a low score, and there is no cluster context, device/IP reuse, or shared-network evidence to support it. The large grocery amount and overnight timestamp are mildly unusual but are just as consistent with a legitimate bulk or scheduled netbanking payment. An investigator should next check this account's own history for baseline ticket size and typical transaction hours, and whether other transactions share the device or IP.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "d5e63b34-d623-4a4d-9b6a-0ac122de5c04",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "d5e63b34-d623-4a4d-9b6a-0ac122de5c04",
+          "signal": "transaction_field",
+          "detail": "Amount of 7047.02 on a food_delivery merchant (m_024) at 02:38 local time is well outside typical ticket sizes for that category, which is the main thing that makes the record look odd."
+        },
+        {
+          "txn_id": "d5e63b34-d623-4a4d-9b6a-0ac122de5c04",
+          "signal": "spike_window",
+          "detail": "The transaction falls inside a flagged velocity/spike window, but the bundle provides no other transactions in that window to show whether the spike is attributable to this card, device, or IP."
+        },
+        {
+          "txn_id": "d5e63b34-d623-4a4d-9b6a-0ac122de5c04",
+          "signal": "isolated_anomaly",
+          "detail": "Flagged as an isolated anomaly with an empty cluster_context: no shared device (dev_13061046), IP (102.140.64.232), or BIN (556234) linkage to any other account or confirmed ring was established."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only thing genuinely unusual here is a very large amount for a food-delivery merchant in an overnight spike window, and that alone is just as consistent with a legitimate bulk or catering-style order as with fraud. The rules engine found no cluster, shared device, IP, or BIN linkage, so there is no corroborating evidence to push this either way. An investigator should pull the cardholder's prior history with m_024 and the other transactions inside the same spike window, and check whether the amount was later disputed or refunded.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e4f911bf-838c-454b-b1ae-c5baeac0ac9b",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e4f911bf-838c-454b-b1ae-c5baeac0ac9b",
+          "signal": "spike_window",
+          "detail": "The transaction fell inside a flagged spike window, but no other transactions or cluster context were supplied to show whether the spike involved this account, device, or merchant beyond this single record."
+        },
+        {
+          "txn_id": "e4f911bf-838c-454b-b1ae-c5baeac0ac9b",
+          "signal": "isolated_anomaly",
+          "detail": "Flagged as an isolated anomaly with no linked cluster and no shared-network group, so there is no corroborating pattern of related activity."
+        },
+        {
+          "txn_id": "e4f911bf-838c-454b-b1ae-c5baeac0ac9b",
+          "signal": "transaction_field",
+          "detail": "Subject fields: 5630.71 via UPI at subscription_saas merchant m_019 at 02:38 local, device dev_41659927, IP 3.142.213.142, Jaipur, status success \u2014 an off-hours, relatively high-value SaaS charge, but nothing in the bundle establishes whether this deviates from the account's normal behavior."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signals available are a spike-window hit and an isolated-anomaly flag on a single transaction with an empty cluster context, so there is no comparison history or linked activity to distinguish fraud from a legitimate large off-hours SaaS payment. The rule engine score of 40 and the two fired rules are equally consistent with coincidence. An investigator should next pull the account's and device's prior transaction history, prior charges at merchant m_019, and any other activity from device dev_41659927 or IP 3.142.213.142 to see if the amount and 02:38 timing are out of pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "58e30ef2-c972-4afc-898a-96295b29f7fb",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "58e30ef2-c972-4afc-898a-96295b29f7fb",
+          "signal": "spike_window",
+          "detail": "The only rule that fired; the transaction falls inside a short-interval volume spike window, which on its own carries a low rule-engine score (15) and no corroborating cluster or shared-network match."
+        },
+        {
+          "txn_id": "58e30ef2-c972-4afc-898a-96295b29f7fb",
+          "signal": "transaction_field",
+          "detail": "A high-value electronics purchase (2417.88) paid by netbanking at 02:41 local time from device dev_55789320 / IP 115.204.139.245 in Kochi, completed with status 'success' - notable but not anomalous by itself without device, IP, or account history."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal on this transaction is a single spike-window hit with a low rule score, and there are no cluster matches or shared-network associations to corroborate it. The remaining attributes (large electronics purchase made overnight via netbanking) are consistent with either a legitimate high-ticket purchase or account misuse, so the evidence does not distinguish between them. An investigator should next pull the device and IP history, the account's prior purchase amounts and typical transaction hours, and the other transactions inside the same spike window to see whether they share the device, IP, or merchant.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e7a4369f-752f-4d91-ad0f-59c51ac05339",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e7a4369f-752f-4d91-ad0f-59c51ac05339",
+          "signal": "isolated_anomaly",
+          "detail": "The only rule that fired is isolated_anomaly, with a low rule-engine score of 25 and no cluster or shared-network context linking this transaction to any other activity."
+        },
+        {
+          "txn_id": "e7a4369f-752f-4d91-ad0f-59c51ac05339",
+          "signal": "transaction_field",
+          "detail": "An 11,754.94 netbanking payment at a food_delivery merchant (m_024) at 02:58 local time is unusually large and off-hours for the category, but no historical baseline for this device, IP, or account is provided to judge whether it deviates from normal behavior."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The transaction is atypical for its merchant category in both amount and time of day, but the only supporting signal is a single isolated anomaly flag with no cluster, device-reuse, or shared-network corroboration. Without any customer or device history to compare against, the pattern is just as consistent with a legitimate large or unusual order as with fraud. An investigator should next pull prior activity for this device, IP, and account, and check whether merchant m_024 legitimately processes tickets of this size.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "432c3923-c8bf-4105-9f18-2d17e58f5514",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "432c3923-c8bf-4105-9f18-2d17e58f5514",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, and the resulting engine score was low (15), indicating a burst-timing match without any corroborating risk signal."
+        },
+        {
+          "txn_id": "432c3923-c8bf-4105-9f18-2d17e58f5514",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show an unusually large grocery purchase (5026.40) via netbanking at 03:03 local time from Kochi on device dev_97038021 / IP 29.44.5.78, with status success \u2014 atypical but not inherently fraudulent on its own."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single timing-based rule (spike_window) fired, with a low overall engine score and no cluster or shared-network context linking this transaction to any known ring. The high grocery amount at an overnight hour is unusual but is equally consistent with legitimate bulk or business purchasing, so the evidence cannot resolve the case either way. An investigator should next check this device, IP, and account's own transaction history for whether large overnight grocery purchases are an established pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "90f5229c-98fe-41ef-ba86-d2c6052c6ba7",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "90f5229c-98fe-41ef-ba86-d2c6052c6ba7",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a velocity/spike window match, with a low overall rule engine score of 15 and no corroborating signals."
+        },
+        {
+          "txn_id": "90f5229c-98fe-41ef-ba86-d2c6052c6ba7",
+          "signal": "transaction_field",
+          "detail": "A single netbanking fashion purchase of 1233.41 in Pune at 03:03 local time that completed successfully; the off-hours timing and amount are notable but unremarkable on their own with no linked device, IP, or BIN history provided."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction matched only a single spike-window rule and carries a low engine score, with no cluster matches and no shared device, IP, or card-BIN network evidence supplied. The remaining details (off-hours timestamp, mid-size fashion purchase) are equally consistent with ordinary customer behavior, so the bundle does not support either a fraud or a clean determination. An investigator should next pull the account's prior transaction history and check whether the device, IP, and BIN appear on other recent activity before escalating.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "13363d1e-ab30-4f96-ae12-7ccc63e8fefd",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "13363d1e-ab30-4f96-ae12-7ccc63e8fefd",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction; it places the payment inside an elevated-volume window but carries a low overall engine score (15) and no corroborating rule."
+        },
+        {
+          "txn_id": "13363d1e-ab30-4f96-ae12-7ccc63e8fefd",
+          "signal": "transaction_field",
+          "detail": "Card payment of 1403.62 to a subscription_saas merchant (m_016) at 03:04 local from Shimla, device dev_75569759 / IP 185.72.12.4 - an off-hours, higher-value SaaS charge, but no field here is independently anomalous and no cluster or shared-network match was returned."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight rule (spike_window) fired, and the rules engine returned no cluster or shared-network associations for this card, device, or IP. A higher-value off-hours SaaS subscription charge is equally consistent with a legitimate annual/seat renewal as with fraud, so the evidence does not support a determination either way. An investigator should next check this device and card's prior history with merchant m_016 and whether other transactions in the same spike window share the device or BIN.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "8840827e-47aa-4acb-b38f-f7c058efd9ae",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "8840827e-47aa-4acb-b38f-f7c058efd9ae",
+          "signal": "spike_window",
+          "detail": "The only rule that fired was spike_window, contributing a low overall rule-engine score of 15, indicating the transaction merely fell inside a period of elevated activity rather than matching any fraud pattern."
+        },
+        {
+          "txn_id": "8840827e-47aa-4acb-b38f-f7c058efd9ae",
+          "signal": "transaction_field",
+          "detail": "Transaction attributes are unremarkable on their own: a successful 2057.42 UPI payment to fashion merchant m_005 from device dev_98510178 / IP 53.228.94.107 in Shimla at 03:08 local time; the off-hours timestamp and amount are noteworthy but not corroborated by any other signal."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal available is a single spike_window hit with a low rule-engine score, and there is no cluster context, shared-device/IP ring, or peer-transaction evidence to corroborate it. A single off-hours, moderately sized UPI purchase is just as consistent with normal customer behavior as with fraud, so the case cannot be resolved either way. An investigator should next pull the account's and device's transaction history around this window and check whether merchant m_005 saw a broader burst of similar payments.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "cf4799df-42e2-409d-a148-07c22b1208c4",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "cf4799df-42e2-409d-a148-07c22b1208c4",
+          "signal": "isolated_anomaly",
+          "detail": "The only rule that fired was isolated_anomaly, with a low rule engine score of 25 and no cluster or shared-network context attached to the transaction."
+        },
+        {
+          "txn_id": "cf4799df-42e2-409d-a148-07c22b1208c4",
+          "signal": "transaction_field",
+          "detail": "Fields that make the record stand out on its own: a 10,500.21 UPI payment to a gaming merchant (m_011) at 03:45 local time from Chandigarh, completed with status 'success'. No linked device, IP, or BIN history was supplied to say whether this pattern is unusual for this account."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only evidence is a single high-value late-night gaming purchase flagged as an isolated anomaly, with a low rule score and no cluster, device, or shared-network corroboration. A large off-hours gaming top-up is equally consistent with normal customer behavior as with fraud, so the record cannot be resolved either way on what is available. An investigator should next pull this device, IP, and card BIN's prior history and the account's typical amount and time-of-day profile to see whether this transaction is genuinely out of pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "44488091-963c-4537-9c86-dd977cc0ce64",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "44488091-963c-4537-9c86-dd977cc0ce64",
+          "signal": "isolated_anomaly",
+          "detail": "The transaction fired an isolated-anomaly rule, meaning it stands out on its own but was not tied to any cluster or shared-network ring (cluster_context is empty)."
+        },
+        {
+          "txn_id": "44488091-963c-4537-9c86-dd977cc0ce64",
+          "signal": "spike_window",
+          "detail": "The transaction falls inside a flagged activity spike window, but no corroborating transactions from that window were provided to show a coordinated pattern."
+        },
+        {
+          "txn_id": "44488091-963c-4537-9c86-dd977cc0ce64",
+          "signal": "transaction_field",
+          "detail": "High-value travel purchase of 11,438.89 by card (BIN 521678) at 04:03 local time from Chandigarh on device dev_13622508 / IP 198.132.194.113 \u2014 elevated amount and off-hours timing, but no history, velocity, or device/IP reuse data to compare against."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only concerns are a single high-value off-hours travel purchase that landed in a spike window and tripped an isolated-anomaly check; there is no cluster, shared-device, or shared-IP linkage in the bundle to corroborate them. A large late-night travel booking is equally consistent with legitimate customer behavior, so the evidence does not support a fraud or clean determination. An investigator should next pull the cardholder's prior travel and amount history, and check whether device dev_13622508, IP 198.132.194.113, or BIN 521678 appear on other transactions in the same spike window.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "e7776d64-3bea-439c-8a04-d86e24323791",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "e7776d64-3bea-439c-8a04-d86e24323791",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction; it flags the payment as falling inside a burst/velocity window, but it appears in isolation with a low overall rules-engine score of 15."
+        },
+        {
+          "txn_id": "e7776d64-3bea-439c-8a04-d86e24323791",
+          "signal": "transaction_field",
+          "detail": "A high-value electronics card purchase (2627.90) at merchant m_021 timed at 04:03 local, from device dev_47312372 / IP 137.2.197.36 in Hyderabad, completed with status success \u2014 attributes worth review but not corroborated by any cluster or shared-network match."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single velocity-type signal fired on this transaction, with a low engine score and no cluster or shared-device/IP/BIN linkage supplied to corroborate it. The high ticket size and off-hours timing on an electronics purchase are consistent with fraud but equally consistent with a legitimate one-off purchase, so the evidence cannot resolve the case either way. An investigator should next look for other activity on device dev_47312372, IP 137.2.197.36, and BIN 402455 around the same window, plus the cardholder's prior history at merchant m_021.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4815cb5b-aaa5-459f-8018-9a6e157576ba",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4815cb5b-aaa5-459f-8018-9a6e157576ba",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, contributing a low overall rule engine score of 15, with no corroborating rules."
+        },
+        {
+          "txn_id": "4815cb5b-aaa5-459f-8018-9a6e157576ba",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show an atypical combination for the merchant category: a 3,732.61 wallet payment at merchant m_010 in food_delivery, timestamped 04:06 local in Kochi, which is high-value and off-hours for that category but is not corroborated by any other signal."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only supporting signal is a single low-weight spike_window hit, and the rules engine found no cluster or shared-device/IP network context to corroborate it. The transaction's high amount and early-morning timing for a food-delivery merchant are unusual but are equally consistent with a legitimate large or bulk order, so the evidence does not resolve either way. An investigator should next pull this wallet's and device dev_11823668's prior history at merchant m_010 to see whether this amount and hour are out of pattern for the account itself.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "71efe24a-d03d-48ee-a1a7-a4e42d99441c",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "71efe24a-d03d-48ee-a1a7-a4e42d99441c",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction was spike_window, contributing a low overall rule engine score of 15, which on its own does not distinguish fraud from normal bursty activity."
+        },
+        {
+          "txn_id": "71efe24a-d03d-48ee-a1a7-a4e42d99441c",
+          "signal": "transaction_field",
+          "detail": "A single fashion-merchant (m_005) UPI payment of 3579.22 at 04:13 local time from Kochi, device dev_97620243 / IP 147.250.123.44, completed successfully; the off-hours timestamp and amount are notable but unremarkable in isolation."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This is a single successful transaction with only one weak rule (spike_window) firing and a low overall risk score, and the bundle contains no cluster, shared-device, or shared-network context to corroborate it. The off-hours timestamp and mid-size amount are equally consistent with ordinary customer behavior, so the evidence cannot support either a fraud or a clean determination. An investigator should next pull this device's and card BIN's recent history and the merchant's baseline volume for that time window to see whether the spike is part of a broader pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "fb43ce0b-1aea-4a97-b9bd-d83066c44096",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "fb43ce0b-1aea-4a97-b9bd-d83066c44096",
+          "signal": "isolated_anomaly",
+          "detail": "The only rule that fired was isolated_anomaly, with a low rule-engine score of 25 and no cluster or shared-network context linking this payment to any other activity."
+        },
+        {
+          "txn_id": "fb43ce0b-1aea-4a97-b9bd-d83066c44096",
+          "signal": "transaction_field",
+          "detail": "Amount of 8483.04 on a food_delivery merchant (m_013) at 04:38 local time via wallet is atypical for the category, but with no comparison history in the bundle it is equally consistent with a large legitimate or catering-style order."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The transaction stands alone: no cluster matches, no shared device/IP/BIN network, and a single low-weight isolated_anomaly flag. The unusually large amount for a food-delivery merchant at an off-hours timestamp is worth a look, but on its own it is just as explainable by a legitimate bulk order as by fraud. An investigator should pull the account's prior spend history at this merchant and prior use of device dev_48145261 and IP 87.237.250.212 before drawing a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "a3170b01-83b7-4b39-bd5f-2a586da910ad",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "a3170b01-83b7-4b39-bd5f-2a586da910ad",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a spike-window match, with a low overall rule engine score (15) and no supporting cluster or shared-network findings."
+        },
+        {
+          "txn_id": "a3170b01-83b7-4b39-bd5f-2a586da910ad",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a relatively large amount (1442.06) for a food_delivery merchant via netbanking at 05:30 local time in Delhi, which is unusual but not corroborated by any other signal."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "Only a single low-weight spike-window rule fired, and no cluster or shared-device/IP network evidence was attached to this transaction. The unusual combination of a high amount, food-delivery category, and early-morning timestamp is suggestive but is equally consistent with legitimate one-off behavior such as a bulk or group order. An investigator should next review this account's prior order history and amount distribution at merchant m_024, and check whether device dev_95395873 or IP 117.219.8.175 appears on other recent accounts.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "b6402724-0380-4d73-8dc1-01a6f5164a07",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "b6402724-0380-4d73-8dc1-01a6f5164a07",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on this transaction is a spike_window flag, contributing a low overall rule score of 15 with no corroborating rules."
+        },
+        {
+          "txn_id": "b6402724-0380-4d73-8dc1-01a6f5164a07",
+          "signal": "transaction_field",
+          "detail": "A single UPI payment of 1035.65 to a subscription_saas merchant (m_019) from device dev_69490081 / IP 153.254.175.104 in Hyderabad at 05:32 local; the record completed successfully and no cluster or shared-network group was linked to it."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "This transaction triggered only a single low-weight velocity-style flag (spike_window) and carries no cluster, device-sharing, or network overlap evidence, so the timing burst is just as consistent with normal subscription billing activity as with fraud. There is nothing in the bundle to corroborate or rule out abuse. An investigator would need the account's longer transaction history, prior activity from this device and IP, and the merchant's baseline spike behavior before reaching a conclusion.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "13ea3bd4-d1d1-45e9-8f1b-b48d358be260",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "13ea3bd4-d1d1-45e9-8f1b-b48d358be260",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a velocity/spike window match, producing a low rule engine score of 15, with no corroborating rules."
+        },
+        {
+          "txn_id": "13ea3bd4-d1d1-45e9-8f1b-b48d358be260",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a 1911.97 wallet payment at an education merchant (m_018) at 05:32 local from device dev_27235234 in Shimla; the amount and off-hours timing are notable but unremarkable on their own with no baseline or peer activity supplied."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only fraud indicator is a single low-weight spike-window hit, and there is no cluster, shared-device, or shared-IP context to corroborate it. A large off-hours wallet payment at an education merchant is equally consistent with a legitimate tuition or fee payment, so the evidence cannot resolve this either way. An investigator should next pull the account's prior transaction history and any other activity on device dev_27235234 or IP 139.144.158.208 to establish whether this amount and timing depart from the customer's normal pattern.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "4a9feef7-8f73-4c9b-9f71-891afb38059b",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "4a9feef7-8f73-4c9b-9f71-891afb38059b",
+          "signal": "spike_window",
+          "detail": "The only rule that fired is a volume/velocity spike window, with a low overall rule engine score of 15 and no cluster or shared-network context attached."
+        },
+        {
+          "txn_id": "4a9feef7-8f73-4c9b-9f71-891afb38059b",
+          "signal": "transaction_field",
+          "detail": "A high-value electronics purchase (3020.13) by netbanking at 05:34 local time from Indore, which is mildly unusual but individually explainable and not corroborated by any other record."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only supporting signal is a single spike-window hit with a low engine score, and there are no related transactions, clusters, or shared-network groups to corroborate it. The transaction's own attributes \u2014 a large early-morning electronics purchase via netbanking \u2014 are consistent with either a legitimate high-value buy or fraud, so the evidence cannot distinguish between them. An investigator should next check this device, IP, and card BIN against the account's own history and the merchant's normal amount/time distribution.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    },
+    {
+      "txn_id": "7b236bb2-7535-4be2-a69e-09b22a1b8a9b",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "model_conclusion": "INSUFFICIENT_EVIDENCE",
+      "overridden": false,
+      "evidence": [
+        {
+          "txn_id": "7b236bb2-7535-4be2-a69e-09b22a1b8a9b",
+          "signal": "spike_window",
+          "detail": "The only rule that fired on the subject transaction was a spike-window timing signal, with a low overall rule engine score (15) and no corroborating rules."
+        },
+        {
+          "txn_id": "7b236bb2-7535-4be2-a69e-09b22a1b8a9b",
+          "signal": "transaction_field",
+          "detail": "Transaction fields show a single high-value travel purchase (2,977.65) via netbanking from a Jaipur device/IP that completed successfully; nothing in these fields is inherently anomalous without account history for comparison."
+        }
+      ],
+      "rejected_evidence": [],
+      "reasoning_summary": "The only signal present is a single spike-window hit on an otherwise ordinary-looking high-value travel purchase, and there is no cluster, shared-device, or shared-network context to corroborate it. A large travel booking is an equally plausible explanation for a short-window activity spike, so the evidence cannot separate fraud from normal behavior. An investigator should next pull the customer's prior travel and netbanking history, and check whether the device and IP have been seen on this account before.",
+      "confidence": 0.3,
+      "recommended_action": "RECOMMEND_REVIEW",
+      "model": "claude-opus-5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "succeeded": true,
+          "error": null,
+          "delay_before_next_seconds": null
+        }
+      ],
+      "missing_fields": [],
+      "is_mock": false,
+      "error": null
+    }
+  ]
+}

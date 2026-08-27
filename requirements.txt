@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+faker>=24.0
+pytest>=8.0
+anthropic>=1.1
+pydantic>=2.0
+streamlit>=1.60
+networkx>=3.0
+plotly>=5.20

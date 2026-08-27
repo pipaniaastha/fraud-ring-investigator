@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Regenerated at runtime -- not source data, safe to omit from version control
+data/audit_log.jsonl
+data/human_decisions.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
